@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengukuran CPL - SIMPK OBE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <app-sidebar></app-sidebar>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <app-navbar></app-navbar>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1>Pengukuran CPL (Input Nilai)</h1>
+                        <p>Masukkan nilai komponen evaluasi mahasiswa untuk menghitung ketercapaian CPL.</p>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="btn btn-outline"><i data-lucide="download"></i> Format Excel</button>
+                        <button class="btn btn-outline"><i data-lucide="upload"></i> Import Nilai</button>
+                        <button class="btn btn-primary" id="btnSaveGrades"><i data-lucide="save"></i> Simpan Pengukuran</button>
+                    </div>
+                </div>
+
+                <!-- FILTER SECTION -->
+                <div class="card mb-4">
+                    <div class="grid-4">
+                        <div class="form-group mb-0">
+                            <label class="form-label">Tahun Akademik</label>
+                            <select class="form-control">
+                                <option>2023/2024 Ganjil</option>
+                                <option selected>2023/2024 Genap</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-0">
+                            <label class="form-label">Mata Kuliah</label>
+                            <select class="form-control">
+                                <option>IF1101 - Algoritma & Pemrograman Dasar</option>
+                                <option>IF1202 - Sistem Basis Data</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-0">
+                            <label class="form-label">Kelas</label>
+                            <select class="form-control">
+                                <option>TI-A</option>
+                                <option>TI-B</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-0" style="display: flex; align-items: flex-end;">
+                            <button class="btn btn-primary" style="width: 100%; justify-content: center;">Tampilkan Data</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INFO MATAKULIAH & CPMK -->
+                <div class="card mb-4" style="background: var(--primary-light); border: 1px solid #BFDBFE;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <h3 style="font-size: 16px; color: var(--primary);">Skema Evaluasi & Mapping CPL</h3>
+                        <span class="badge badge-success" style="background: white; color: var(--primary); border: 1px solid var(--primary);">Total: 100%</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table" style="background: white; border-radius: var(--radius-sm); overflow: hidden;">
+                            <thead>
+                                <tr>
+                                    <th>Komponen Evaluasi</th>
+                                    <th>CPMK Terkait</th>
+                                    <th>CPL yang Diukur</th>
+                                    <th>Bobot (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Tugas Praktikum (T1)</td>
+                                    <td>CPMK 1</td>
+                                    <td><span class="badge badge-gray">CPL01</span></td>
+                                    <td>20%</td>
+                                </tr>
+                                <tr>
+                                    <td>Ujian Tengah Semester (UTS)</td>
+                                    <td>CPMK 2</td>
+                                    <td><span class="badge badge-gray">CPL02</span>, <span class="badge badge-gray">CPL03</span></td>
+                                    <td>30%</td>
+                                </tr>
+                                <tr>
+                                    <td>Proyek Akhir / UAS</td>
+                                    <td>CPMK 3</td>
+                                    <td><span class="badge badge-gray">CPL06</span>, <span class="badge badge-gray">CPL07</span></td>
+                                    <td>50%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- INPUT TABLE -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Form Input Nilai Mahasiswa - Kelas TI-A</h3>
+                        <div class="search-bar" style="width: 250px; border: 1px solid var(--border); padding: 4px 12px;">
+                            <i data-lucide="search" class="text-muted" style="width: 16px;"></i>
+                            <input type="text" placeholder="Cari Nama/NIM...">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th width="5%">No</th>
+                                    <th width="15%">NIM</th>
+                                    <th width="25%">Nama Mahasiswa</th>
+                                    <th width="12%">Tugas Praktikum</th>
+                                    <th width="12%">UTS</th>
+                                    <th width="12%">UAS / Proyek</th>
+                                    <th width="19%">Estimasi Nilai Akhir & CPL</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>230101001</td>
+                                    <td><strong>Ahmad Fadillah</strong></td>
+                                    <td><input type="number" class="form-control" value="85" style="padding: 6px 8px; text-align: center;"></td>
+                                    <td><input type="number" class="form-control" value="80" style="padding: 6px 8px; text-align: center;"></td>
+                                    <td><input type="number" class="form-control" value="88" style="padding: 6px 8px; text-align: center;"></td>
+                                    <td>
+                                        <div style="display: flex; flex-direction: column;">
+                                            <strong style="font-size: 16px; color: var(--success);">85.00 (A)</strong>
+                                            <span style="font-size: 11px; color: var(--text-muted);">CPL Tercapai</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>230101002</td>
+                                    <td><strong>Bunga Citra</strong></td>
+                                    <td><input type="number" class="form-control" value="70" style="padding: 6px 8px; text-align: center;"></td>
+                                    <td><input type="number" class="form-control" value="65" style="padding: 6px 8px; text-align: center;"></td>
+                                    <td><input type="number" class="form-control" value="60" style="padding: 6px 8px; text-align: center;"></td>
+                                    <td>
+                                        <div style="display: flex; flex-direction: column;">
+                                            <strong style="font-size: 16px; color: var(--warning);">63.50 (C+)</strong>
+                                            <span style="font-size: 11px; color: var(--text-muted);">CPL Sebagian Tercapai</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>230101003</td>
+                                    <td><strong>Diana Putri</strong></td>
+                                    <td><input type="number" class="form-control" value="40" style="padding: 6px 8px; text-align: center;"></td>
+                                    <td><input type="number" class="form-control" value="50" style="padding: 6px 8px; text-align: center;"></td>
+                                    <td><input type="number" class="form-control" value="45" style="padding: 6px 8px; text-align: center;"></td>
+                                    <td>
+                                        <div style="display: flex; flex-direction: column;">
+                                            <strong style="font-size: 16px; color: var(--danger);">45.50 (D)</strong>
+                                            <span style="font-size: 11px; color: var(--danger);">CPL Tidak Tercapai</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- App JS -->
+    <script src="../js/components.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById('btnSaveGrades').addEventListener('click', () => {
+                alert("Data nilai berhasil disimpan. Kalkulasi ketercapaian CPL telah diperbarui di sistem!");
+            });
+        });
+    </script>
+</body>
+</html>

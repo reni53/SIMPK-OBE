@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cetak Dokumen RPS - SIMPK OBE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        /* Style Khusus Dokumen RPS */
+        .rps-document {
+            background: #fff;
+            padding: 40px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            color: #000;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .rps-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .rps-table th, .rps-table td {
+            border: 1px solid #000;
+            padding: 8px;
+            vertical-align: top;
+        }
+        
+        .rps-table th {
+            background-color: #f0f0f0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .text-center { text-align: center; }
+        .text-bold { font-weight: bold; }
+        .bg-gray { background-color: #f0f0f0; }
+        
+        /* Style untuk field yang bisa diedit (WYSIWYG) */
+        .editable-field {
+            outline: 1px dashed transparent;
+            transition: all 0.2s;
+        }
+        .editable-field:hover, .editable-field:focus {
+            background-color: #FEF3C7;
+            outline: 1px dashed var(--warning);
+        }
+
+        /* Pengaturan Cetak (Print) */
+        @media print {
+            body { background: white; }
+            .sidebar, .top-navbar, .page-header, .btn-print, .app-sidebar, .app-navbar { display: none !important; }
+            .main-content { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+            .content-wrapper { padding: 0 !important; }
+            .rps-document { padding: 0; box-shadow: none; max-width: 100%; }
+            
+            /* Menghindari baris tabel terpotong saat berganti halaman */
+            table, tr, td, th { page-break-inside: avoid; }
+            @page { margin: 1.5cm; }
+            .editable-field { outline: none !important; background: transparent !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <app-sidebar></app-sidebar>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <app-navbar></app-navbar>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <div class="page-header" style="margin-bottom: 24px;">
+                    <div>
+                        <a href="data-rps.html" style="text-decoration: none; color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px; margin-bottom: 8px; font-size: 13px;">
+                            <i data-lucide="arrow-left" style="width: 14px;"></i> Kembali ke Data RPS
+                        </a>
+                        <h1>Dokumen RPS (Bisa Diedit & Dicetak)</h1>
+                        <p>Silakan klik pada teks di dalam tabel untuk mengedit isinya secara langsung (Live Edit) sebelum dicetak.</p>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="btn btn-primary btn-print" onclick="window.print()"><i data-lucide="printer"></i> Simpan & Cetak RPS</button>
+                    </div>
+                </div>
+
+                <!-- DOKUMEN RPS -->
+                <div class="rps-document">
+                    
+                    <!-- HEADER KOP SURAT -->
+                    <table class="rps-table" style="text-align: center;">
+                        <tr>
+                            <td width="15%" rowspan="2" style="vertical-align: middle;">
+                                <!-- Placeholder Logo -->
+                                <div style="width: 60px; height: 60px; border: 1px dashed #999; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-family: sans-serif; font-size: 10px; color: #999;">LOGO</div>
+                            </td>
+                            <td width="70%" style="vertical-align: middle; font-weight: bold; text-transform: uppercase;">
+                                <div class="editable-field" contenteditable="true" style="font-size: 14pt;">NAMA PERGURUAN TINGGI</div>
+                                <div class="editable-field" contenteditable="true" style="font-size: 12pt;">NAMA FAKULTAS</div>
+                                <div class="editable-field" contenteditable="true" style="font-size: 12pt;">PROGRAM STUDI SISTEM INFORMASI</div>
+                            </td>
+                            <td width="15%" rowspan="2" style="vertical-align: middle;">
+                                <div style="font-weight: bold; font-size: 10pt;">KODE<br>DOKUMEN</div>
+                                <div class="editable-field" contenteditable="true" style="margin-top: 8px;"></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="vertical-align: middle;">
+                                <div style="font-size: 14pt; font-weight: bold; padding: 4px 0;">RENCANA PEMBELAJARAN SEMESTER</div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- METADATA MK -->
+                    <table class="rps-table">
+                        <tr class="bg-gray">
+                            <th width="25%">MATA KULIAH (MK)</th>
+                            <th width="15%">KODE</th>
+                            <th width="20%">Bahan Kajian<br>(BK)</th>
+                            <th width="15%">BOBOT (sks)</th>
+                            <th width="10%">SEMESTER</th>
+                            <th width="15%">Tanggal<br>Penyusunan</th>
+                        </tr>
+                        <tr class="text-center">
+                            <td class="editable-field" contenteditable="true"></td>
+                            <td class="editable-field" contenteditable="true"></td>
+                            <td class="editable-field" contenteditable="true"></td>
+                            <td>
+                                T [Teori] = <span class="editable-field" contenteditable="true">&lt;&lt;angka latin&gt;&gt;</span><br>
+                                P [Praktik] = <span class="editable-field" contenteditable="true">&lt;&lt;angka latin&gt;&gt;</span>
+                            </td>
+                            <td class="editable-field" contenteditable="true">&lt;&lt;angka latin&gt;&gt;</td>
+                            <td class="editable-field" contenteditable="true">&lt;&lt;Tanggal Bulan Tahun&gt;&gt;</td>
+                        </tr>
+                    </table>
+
+                    <!-- PENGESAHAN -->
+                    <table class="rps-table text-center">
+                        <tr class="bg-gray">
+                            <th colspan="3">PENGESAHAN</th>
+                        </tr>
+                        <tr class="bg-gray">
+                            <th width="33%">Dosen Pengembang RPS</th>
+                            <th width="33%">Koordinator BK / Bidang Keahlian</th>
+                            <th width="34%">Ka PRODI</th>
+                        </tr>
+                        <tr style="height: 80px; vertical-align: bottom;">
+                            <td>
+                                TTD<br><br>
+                                <u class="editable-field" contenteditable="true">&lt;&lt;Nama Dosen Pengembang RPS&gt;&gt;</u>
+                            </td>
+                            <td>
+                                TTD<br><br>
+                                <u class="editable-field" contenteditable="true">&lt;&lt;Nama Koordinator BK&gt;&gt;</u>
+                            </td>
+                            <td>
+                                TTD<br><br>
+                                <u class="editable-field" contenteditable="true">&lt;&lt;Nama Kaprodi&gt;&gt;</u>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- CAPAIAN PEMBELAJARAN -->
+                    <table class="rps-table">
+                        <tr>
+                            <td width="20%" rowspan="4" class="text-bold bg-gray" style="vertical-align: middle;">Capaian Pembelajaran</td>
+                            <td colspan="2" class="text-bold bg-gray">CPL-PRODI yang dibebankan pada MK</td>
+                        </tr>
+                        <tr>
+                            <td width="15%" class="text-bold editable-field" contenteditable="true">CPLXX</td>
+                            <td width="65%" class="editable-field" contenteditable="true">Tuliskan beberapa butir CPL Prodi yang dibebankan pada mata kuliah mencakup ranah Sikap (S), Keterampilan Umum (KU), Keterampilan Khusus(KK) dan Pengetahuan(P) berdasarkan Rumpun MK (Bahan Kajian) pada kurikulum prodi.</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" class="text-bold bg-gray">Capaian Pembelajaran Mata Kuliah (CPMK)</td>
+                        </tr>
+                        <tr>
+                            <td class="text-bold editable-field" contenteditable="true">CPMKXXX<br><br>CPMKXXX</td>
+                            <td class="editable-field" contenteditable="true">CPMK merupakan turunan/uraian spesifik dari CPL-PRODI yang berkaitan dengan mata kuliah ini.<br><br>Pembuatan Butir CPMK bisa merupakan gabungan dari ranah Sikap (S), Keterampilan Umum (KU), Keterampilan Khusus (KK) dan Pengetahuan(P) berdasarkan Rumpun MK (Bahan Kajian) yang berhubungan dengan Mata Kuliah tersebut yang terdapat pada kurikulum prodi.</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="4" class="text-bold bg-gray" style="vertical-align: middle;">Kemampuan akhir tiap tahapan belajar (Sub-CPMK)</td>
+                            <td class="text-bold editable-field" contenteditable="true">Sub-CPMKXXX</td>
+                            <td class="editable-field" contenteditable="true">Uraian spesifik turunan dari CPL yang dibebankan pada Mata Kuliah berkaitan dengan keluasan dan kedalaman materi pembelajaran yang mengacu pada CPL.</td>
+                        </tr>
+                        <tr>
+                            <td class="text-bold editable-field" contenteditable="true">Sub-CPMK...</td>
+                            <td class="editable-field" contenteditable="true"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-bold editable-field" contenteditable="true">Sub-CPMK...</td>
+                            <td class="editable-field" contenteditable="true"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-bold editable-field" contenteditable="true">Sub-CPMK...</td>
+                            <td class="editable-field" contenteditable="true"></td>
+                        </tr>
+                        <tr>
+                            <td class="text-bold bg-gray">Korelasi CPMK terhadap Sub-CPMK</td>
+                            <td colspan="2">
+                                <!-- Contoh Matriks mini korelasi -->
+                                <table border="1" style="border-collapse: collapse; width: 100%; text-align: center; margin-top: 8px;" class="editable-field" contenteditable="true">
+                                    <tr class="bg-gray">
+                                        <th></th>
+                                        <th>Sub-CPMK...</th>
+                                        <th>Sub-CPMK...</th>
+                                        <th>Sub-CPMK...</th>
+                                        <th>Sub-CPMK...</th>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-bold">CPMKXXX</td>
+                                        <td>v</td>
+                                        <td></td>
+                                        <td>v</td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-bold">CPMKXXX</td>
+                                        <td></td>
+                                        <td>v</td>
+                                        <td></td>
+                                        <td>v</td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-bold bg-gray">Deskripsi Singkat MK</td>
+                            <td colspan="2" class="editable-field" contenteditable="true">Tuliskan relevansi & cakupan materi pembelajaran/bahan kajian sesuai dengan matakuliah ini dan sesuai dengan Sub-CPMK.</td>
+                        </tr>
+                        <tr>
+                            <td class="text-bold bg-gray">Bahan Kajian: Materi Pembelajaran</td>
+                            <td colspan="2" class="editable-field" contenteditable="true">Tuliskan bahan kajian dan dijabarkan dalam materi pembelajaran dalam pokok-pokok bahasan yang akan dipelajari oleh mahasiswa sesuai dengan Sub-CPMK tersebut di atas.</td>
+                        </tr>
+                        <tr>
+                            <td class="text-bold bg-gray">Pustaka</td>
+                            <td colspan="2" class="editable-field" contenteditable="true">
+                                <strong>Utama :</strong><br>
+                                1. Tuliskan pustaka utama yang digunakan, termasuk bahan ajar yang disusun oleh dosen pengampu MK ini.<br><br>
+                                <strong>Pendukung :</strong><br>
+                                1. Tuliskan pustaka pendukung jika ada, sebagai pengayaan literasi.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-bold bg-gray">Dosen Pengampu</td>
+                            <td colspan="2" class="editable-field" contenteditable="true">&lt;&lt;Dosen Pengampu 1&gt;&gt;, &lt;&lt;Dosen Pengampu 2&gt;&gt;, &lt;&lt;Dosen Pengampu(n)&gt;&gt;</td>
+                        </tr>
+                        <tr>
+                            <td class="text-bold bg-gray">Mata Kuliah Prasyarat</td>
+                            <td colspan="2" class="editable-field" contenteditable="true">Tuliskan mata kuliah prasyarat, jika ada.</td>
+                        </tr>
+                    </table>
+
+                    <!-- RENCANA KEGIATAN MINGGUAN -->
+                    <table class="rps-table">
+                        <tr class="bg-gray text-center">
+                            <th rowspan="2" width="5%">Minggu<br>Ke-</th>
+                            <th rowspan="2" width="20%">Kemampuan akhir tiap tahapan belajar (Sub-CPMK)</th>
+                            <th colspan="2" width="25%">Penilaian</th>
+                            <th colspan="2" width="25%">Bentuk Pembelajaran; Metode Pembelajaran; Penugasan Mahasiswa; [Estimasi Waktu]</th>
+                            <th rowspan="2" width="15%">Materi Pembelajaran [Pustaka]</th>
+                            <th rowspan="2" width="10%">Bobot Penilaian (%)</th>
+                        </tr>
+                        <tr class="bg-gray text-center">
+                            <th>Indikator</th>
+                            <th>Kriteria & Teknik</th>
+                            <th>Luring</th>
+                            <th>Daring</th>
+                        </tr>
+                        <tr class="text-center bg-gray" style="font-size: 9pt;">
+                            <td>(1)</td><td>(2)</td><td>(3)</td><td>(4)</td><td>(5)</td><td>(6)</td><td>(7)</td><td>(8)</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center">1</td>
+                            <td class="editable-field" contenteditable="true">Sub-CPMK diturunkan dari CPMK berdasarkan ranah Kognitif, afektif (teori/praktikum) dan psikomotorik (Praktikum).</td>
+                            <td class="editable-field" contenteditable="true">Tuliskan indikator-indikator pencapaian Sub-CPMK yang dapat digunakan sebagai dasar untuk Menyusun instrument penilaian.</td>
+                            <td class="editable-field" contenteditable="true">Tuliskan kriteria dan bentuk penilaian sesuai dengan incubator penilaian pada tiap tahapan belajar: Tes/ non-tes.</td>
+                            <td class="editable-field" contenteditable="true">Tuliskan bentuk, metode pembelajaran dan penugasan mahasiswa, sesuaikan dengan Sub-CPMK. Serta tuliskan media atau sumber belajar digital dalam mode blended learning (jika diperlukan). [sesuaikan dengan besarnya sks yang telah ditentukan].</td>
+                            <td class="editable-field" contenteditable="true">Tuliskan bentuk, metode pembelajaran dan penugasan mahasiswa, sesuaikan dengan Sub-CPMK. Serta tuliskan media atau sumber belajar digital dalam mode blended learning (jika diperlukan). [sesuaikan dengan besarnya sks yang telah ditentukan].</td>
+                            <td class="editable-field" contenteditable="true">Tuliskan materi Pembelajaran dengan kedalaman dan keluasan sesuai dengan Sub-CPMK. [Pustaka: new update, jelas, relevan].</td>
+                            <td class="text-center editable-field" contenteditable="true">Tuliskan bobot (%) pada tiap jenis penilaian sesuai dengan indikator dan tingkat kesulitan pencapaian Sub-CPMK.</td>
+                        </tr>
+                        <tr>
+                            <td class="text-center">2</td>
+                            <td class="editable-field" contenteditable="true">Tuliskan kemampuan akhir pada tiap tahapan belajar (Sub-CPMK) yang bersifat dapat diukur/ diamati.</td>
+                            <td class="editable-field" contenteditable="true"></td>
+                            <td class="editable-field" contenteditable="true"></td>
+                            <td class="editable-field" contenteditable="true"></td>
+                            <td class="editable-field" contenteditable="true"></td>
+                            <td class="editable-field" contenteditable="true"></td>
+                            <td class="text-center editable-field" contenteditable="true"></td>
+                        </tr>
+                        <tr class="text-center font-weight-bold bg-gray">
+                            <td>8</td>
+                            <td colspan="7">Evaluasi Tengah Semester / Ujian Tengah Semester</td>
+                        </tr>
+                        <tr class="text-center font-weight-bold bg-gray">
+                            <td>16</td>
+                            <td colspan="7">Evaluasi Akhir Semester / Ujian Akhir Semester</td>
+                        </tr>
+                    </table>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- App JS -->
+    <script src="../js/components.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriks CPL ↔ BK ↔ MK - SIMPK OBE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <style>
+        /* Overrides agar tabel bisa scroll memanjang (kelihatan full) tanpa merusak layout */
+        .matrix-table th.cpl-col, .matrix-table td { min-width: 60px; vertical-align: top; }
+        .matrix-table td:nth-child(1), .matrix-table th:nth-child(1) { position: static; min-width: 40px; text-align: center; border-right: 1px solid var(--border); }
+        .matrix-table td:nth-child(2), .matrix-table th:nth-child(2) { position: static; min-width: 220px; text-align: left; border-right: 2px solid var(--border); }
+        
+        .cell-mk { display: flex; flex-direction: column; gap: 6px; align-items: center; padding: 4px 0; }
+        .mk-tag { padding: 4px 8px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 4px; font-size: 11px; font-weight: 600; color: var(--text-main); cursor: help; display: inline-block; width: max-content; }
+        .mk-tag:hover { background: var(--primary-light); color: var(--primary); border-color: var(--primary-light); }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <app-sidebar></app-sidebar>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <app-navbar></app-navbar>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1>Matriks CPL ↔ Bahan Kajian ↔ Mata Kuliah</h1>
+                        <p>Pemetaan distribusi Bahan Kajian (BK) terhadap Capaian Pembelajaran (CPL) beserta implementasi Mata Kuliah (MK).</p>
+                    </div>
+                    <div class="quick-actions">
+                        <button type="button" class="btn btn-outline" id="btnExportExcel"><i data-lucide="download"></i> Export Excel</button>
+                        <button type="button" class="btn btn-primary" id="btnSaveMatriks"><i data-lucide="save"></i> Simpan Matriks</button>
+                    </div>
+                </div>
+
+                <!-- MATRIX DATA -->
+                <div class="card" style="padding: 0; overflow: hidden;">
+                    <div class="table-responsive" style="max-height: 70vh;">
+                        <table class="matrix-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Bahan Kajian</th>
+                                    <th class="cpl-col tooltip tooltip-bottom" data-tooltip="Mampu memahami, menganalisis, dan menilai konsep dasar dan peran sistem informasi dalam mengelola data dan memberikan rekomendasi pengambilan keputusan pada proses dan sistem organisasi.">CPL01</th>
+                                    <th class="cpl-col tooltip tooltip-bottom" data-tooltip="Mampu merancang dan menggunakan database, serta mengolah dan menganalisa data dengan alat dan teknik pengolahan data">CPL02</th>
+                                    <th class="cpl-col tooltip tooltip-bottom" data-tooltip="Mampu memahami dan menggunakan berbagai metodologi pengembangan sistem beserta alat pemodelan sistem dan menganalisa kebutuhan pengguna dalam membangun sistem informasi untuk mencapai tujuan organisasi">CPL03</th>
+                                    <th class="cpl-col tooltip tooltip-bottom" data-tooltip="Mampu membuat perencanaan infrastruktur TI, arsitektur jaringan, layanan fisik dan cloud, menganalisa konsep identifikasi, otentikasi, otorisasi akses dalam konteks melindungi orang dan perangkat">CPL04</th>
+                                    <th class="cpl-col tooltip tooltip-bottom" data-tooltip="Mampu memahami dan menerapkan kode etik dalam penggunaan informasi dan data pada perancangan, implementasi, dan penggunaan suatu sistem">CPL05</th>
+                                    <th class="cpl-col tooltip tooltip-bottom" data-tooltip="Memiliki kemampuan merencanakan, menerapkan, memelihara dan meningkatkan sistem informasi organisasi untuk mencapai tujuan dan sasaran organisasi yang strategis baik jangka pendek maupun jangka panjang.">CPL06</th>
+                                    <th class="cpl-col tooltip tooltip-bottom" data-tooltip="Mampu memahami, mengidentifikasi dan menerapkan konsep, teknik dan metodologi manajemen proyek sistem informasi.">CPL07</th>
+                                    <th class="cpl-col tooltip tooltip-bottom" data-tooltip="Mampu memahami dan menerapkan konsep, metode, teknik, dan tahapan data mining serta visualisasi data dalam pengolahan data, pengorganisasian data, dan penyajian informasi yang efektif, efisien, dan estetik">CPL08</th>
+                                    <th class="cpl-col tooltip tooltip-bottom" data-tooltip="Mampu memahami dan menerapkan model sistem, metode dan berbagai teknik peningkatan bisnis proses, peluang inovasi digital dalam pengelolaan bisnis bidang kesehatan yang memanfaatkan teknologi">CPL09</th>
+                                    <th class="cpl-col tooltip tooltip-bottom" data-tooltip="Mampu menunjukkan sikap profesionalitas, integritas, dan berjati diri islami yang dilengkapi dengan kemampuan komunikasi, kepemimpinan, bekerja sama dan bertanggung jawab atas pekerjaan di bidang keahliannya, bermasyarakat, berbangsa, dan bernegara sebagai warga negara yang bangga dan cinta tanah air berlandaskan nilai ahlus sunah waljamahah">CPL10</th>
+                                    <th class="cpl-col tooltip tooltip-bottom" data-tooltip="Mampu menunjukkan sikap taat hukum, disiplin, dan menghargai keanekaragaman melalui internalisasi nilai, norma, etika akademik, semangat kemandirian, kejuangan, dan kewirausahaan">CPL11</th>
+                                    <th class="cpl-col tooltip tooltip-bottom" data-tooltip="Mampu menunjukkan kinerja mandiri, bermutu, terukur, berfikir logis, kritis, sistematis, dan inovatif, komunikatif dalam mengembangkan ilmu pengetahuan yang memperhatikan nilai humaniora sesuai bidang keahliannya">CPL12</th>
+                                    <th class="cpl-col tooltip tooltip-bottom" data-tooltip="Mampu mengkaji implikasi pengembangan ilmu pengetahuan dengan menerapkan keahliannya dalam rangka menghasilkan solusi, menyusun deskripsi saintifik hasil kajian dalam bentuk laporan ilmiah yang sahih dan original dan memelihara serta mengembangan jaringan kerja dengan pembimbing, kolega, sejawat baik di dalam maupun di luar lembaga">CPL13</th>
+                                    <th class="cpl-col tooltip tooltip-bottom" data-tooltip="Mampu melakukan evaluasi diri dan supervisi terhadap penyelesaian pekerjaan sebagai wujud tanggung jawab atas pencapaian hasil kelompok kerja">CPL14</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- ROW 1 -->
+                                <tr>
+                                    <td>1</td>
+                                    <td><strong>BK01</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">Foundation of Information Systems</span></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PENGANTAR SISTEM INFORMASI">MK04</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="LITERASI TIK">MK06</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <!-- ROW 2 -->
+                                <tr>
+                                    <td>2</td>
+                                    <td><strong>BK02</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">Data / information Management</span></td>
+                                    <td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN DATA">MK11</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="SISTEM DAN MANAJEMEN BASIS DATA">MK21</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="DATA SCIENCE">MK24</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="DATA WAREHOUSE DAN DATA MINING">MK32</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <!-- ROW 3 -->
+                                <tr>
+                                    <td>3</td>
+                                    <td><strong>BK03</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">IT Infrastructure</span></td>
+                                    <td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="LITERASI TIK">MK06</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="SISTEM OPERASI">MK13</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="DESAIN DAN MANAJEMEN JARINGAN KOMPUTER">MK27</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="INTERNET UNTUK SEGALA">MK48</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KOMPUTASI AWAN">MK51</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <!-- ROW 4 -->
+                                <tr>
+                                    <td>4</td>
+                                    <td><strong>BK04</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">IS Project Management</span></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN PROYEK SISTEM INFORMASI">MK23</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <!-- ROW 5 -->
+                                <tr>
+                                    <td>5</td>
+                                    <td><strong>BK05</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">Systems Analysis & Design</span></td>
+                                    <td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="ANALISIS DAN PERANCANGAN SISTEM INFORMASI">MK19</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="DESAIN UI/UX">MK20</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <!-- ROW 6 -->
+                                <tr>
+                                    <td>6</td>
+                                    <td><strong>BK06</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">IS Management and Strategy</span></td>
+                                    <td></td><td></td><td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PENGANTAR MANAJEMEN">MK14</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN INVESTASI TI">MK30</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TATA KELOLA TI">MK33</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PERENCANAAN STRATEGIS SI/TI">MK37</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN LAYANAN TI">MK38</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN RISIKO TI">MK52</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN PERUBAHAN">MK53</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PENGUKURAN KINERJA TI">MK54</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN KEBERLANGSUNGAN BISNIS">MK55</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="AUDIT SISTEM INFORMASI">MK56</span></div></td>
+                                    <td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PENGANTAR AKUNTANSI">MK17</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <!-- ROW 7 -->
+                                <tr>
+                                    <td>7</td>
+                                    <td><strong>BK07</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">Application Development / Programming</span></td>
+                                    <td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="ALGORITMA DAN PEMROGRAMAN">MK05</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="STRUKTUR DATA">MK12</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PEMROGRAMAN BERORIENTASI OBJEK">MK18</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PEMROGRAMAN WEB">MK22</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PENGUJIAN PERANGKAT LUNAK">MK29</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PEMROGRAMAN MOBILE">MK47</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TEKNOLOGI PEMROGRAMAN">MK49</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="INTERNET UNTUK SEGALA">MK48</span></div></td>
+                                    <td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="SISTEM PENDUKUNG KEPUTUSAN">MK57</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="SISTEM CERDAS">MK59</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <!-- ROW 8 -->
+                                <tr>
+                                    <td>8</td>
+                                    <td><strong>BK08</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">Secure Computing</span></td>
+                                    <td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PROTEKSI ASET INFORMASI">MK31</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="INTERNET UNTUK SEGALA">MK48</span></div></td>
+                                    <td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN RISIKO TI">MK52</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <!-- ROW 9 -->
+                                <tr>
+                                    <td>9</td>
+                                    <td><strong>BK09</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">Ethics, use and implications for society</span></td>
+                                    <td></td><td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="ETIKA PROFESI">MK39</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MAGANG">MK40</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH KERJA NYATA">MK43</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH LAPANGAN">MK46</span></div></td>
+                                    <td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MAGANG">MK40</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH KERJA NYATA">MK43</span></div></td>
+                                    <td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="AGAMA">MK01</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PANCASILA">MK02</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KEWARGANEGARAAN">MK09</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PANCASILA">MK02</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MAGANG">MK40</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH KERJA NYATA">MK43</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MAGANG">MK40</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH KERJA NYATA">MK43</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH LAPANGAN">MK46</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MAGANG">MK40</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH KERJA NYATA">MK43</span></div></td>
+                                </tr>
+                                <!-- ROW 10 -->
+                                <tr>
+                                    <td>10</td>
+                                    <td><strong>BK10</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">Internship</span></td>
+                                    <td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="CAPSTONE PROJECT">MK34</span></div></td>
+                                    <td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MAGANG">MK40</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH KERJA NYATA">MK43</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TUGAS AKHIR">MK44</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TEKNOLOGI DAN MASYARAKAT">MK45</span></div></td>
+                                    <td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="CAPSTONE PROJECT">MK34</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MAGANG">MK40</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH KERJA NYATA">MK43</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TUGAS AKHIR">MK44</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TEKNOLOGI DAN MASYARAKAT">MK45</span></div></td>
+                                    <td></td><td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MAGANG">MK40</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH KERJA NYATA">MK43</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TUGAS AKHIR">MK44</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MAGANG">MK40</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="METODOLOGI PENELITIAN">MK41</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH KERJA NYATA">MK43</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TUGAS AKHIR">MK44</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TEKNOLOGI DAN MASYARAKAT">MK45</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MAGANG">MK40</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH KERJA NYATA">MK43</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TUGAS AKHIR">MK44</span></div></td>
+                                </tr>
+                                <!-- ROW 11 -->
+                                <tr>
+                                    <td>11</td>
+                                    <td><strong>BK11</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">Mathematics and statistics</span></td>
+                                    <td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MATEMATIKA DISKRIT">MK07</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="LOGIKA DAN METODE BERFIKIR KRITIS">MK10</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN DATA">MK11</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="DATA SCIENCE">MK24</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="RISET OPERASI">MK28</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="STATISTIK">MK35</span></div></td>
+                                    <td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="LOGIKA DAN METODE BERFIKIR KRITIS">MK10</span></div></td>
+                                    <td></td><td></td><td></td>
+                                </tr>
+                                <!-- ROW 12 -->
+                                <tr>
+                                    <td>12</td>
+                                    <td><strong>BK12</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">Research Methodology</span></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="DATA SCIENCE">MK24</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="DATA WAREHOUSE DAN DATA MINING">MK32</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="SISTEM PENDUKUNG KEPUTUSAN">MK57</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="SISTEM CERDAS">MK59</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TEKNIK PERAMALAN">MK60</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PENGOLAHAN CITRA">MK61</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <!-- ROW 13 -->
+                                <tr>
+                                    <td>13</td>
+                                    <td><strong>BK13</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">Data / Business Analytics</span></td>
+                                    <td></td><td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KETERAMPILAN INTERPERSONAL">MK42</span></div></td>
+                                    <td></td><td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="AGAMA">MK01</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="ASWAJA">MK08</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KEWARGANEGARAAN">MK09</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KETERAMPILAN INTERPERSONAL">MK42</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PANCASILA">MK02</span></div></td>
+                                    <td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="BAHASA INDONESIA">MK03</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="BAHASA INGGRIS">MK36</span></div></td>
+                                    <td></td>
+                                </tr>
+                                <!-- ROW 14 -->
+                                <tr>
+                                    <td>14</td>
+                                    <td><strong>BK14</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">Personality Development</span></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN PROSES BISNIS">MK15</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="SISTEM ENTERPRISE">MK25</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN HUBUNGAN PELANGGAN">MK65</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN RANTAI PASOK">MK66</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <!-- ROW 15 -->
+                                <tr>
+                                    <td>15</td>
+                                    <td><strong>BK15</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">Business Process Management</span></td>
+                                    <td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="ARSITEKTUR TEKNOLOGI">MK50</span></div></td>
+                                    <td></td><td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="SISTEM ENTERPRISE">MK25</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <!-- ROW 16 -->
+                                <tr>
+                                    <td>16</td>
+                                    <td><strong>BK16</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">Enterprise Architecture</span></td>
+                                    <td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="DESAIN UI/UX">MK20</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <!-- ROW 17 -->
+                                <tr>
+                                    <td>17</td>
+                                    <td><strong>BK17</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">User Interface Design</span></td>
+                                    <td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PEMROGRAMAN BERORIENTASI OBJEK">MK18</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KEWIRAUSAHAAN">MK16</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="RINTISAN BISNIS DIGITAL">MK26</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN MEREK DIGITAL">MK62</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PEMASARAN DIGITAL">MK63</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KREATIF DIGITAL">MK64</span></div></td>
+                                    <td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KEWIRAUSAHAAN">MK16</span></div></td>
+                                    <td></td><td></td><td></td>
+                                </tr>
+                                <!-- ROW 18 -->
+                                <tr>
+                                    <td>18</td>
+                                    <td><strong>BK18</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">Emerging Technologies</span></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="DATA WAREHOUSE DAN DATA MINING">MK32</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="VISUALISASI INFORMASI">MK58</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <!-- ROW 19 -->
+                                <tr>
+                                    <td>19</td>
+                                    <td><strong>BK19</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">Digital Innovation</span></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <!-- ROW 20 -->
+                                <tr>
+                                    <td>20</td>
+                                    <td><strong>BK20</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">Bahan Kajian 20</span></td>
+                                    <td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PEMROGRAMAN WEB">MK22</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <!-- ROW 21 -->
+                                <tr>
+                                    <td>21</td>
+                                    <td><strong>BK21</strong><br><span class="text-muted" style="font-size: 11px; font-weight: normal;">Bahan Kajian 21</span></td>
+                                    <td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PEMROGRAMAN MOBILE">MK47</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- App JS -->
+    <script src="../js/components.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // 1. Logika Export Matriks ke Excel (CSV)
+            const btnExport = document.getElementById('btnExportExcel');
+            if (btnExport) {
+                btnExport.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const table = document.querySelector('.matrix-table');
+                    if (!table) return;
+
+                    let csvContent = "data:text/csv;charset=utf-8,";
+                    const rows = table.querySelectorAll('tr');
+                    
+                    rows.forEach(row => {
+                        const cols = row.querySelectorAll('th, td');
+                        const rowData = [];
+                        cols.forEach(col => {
+                            let text = "";
+                            const checkbox = col.querySelector('input[type="checkbox"]');
+                            // Jika kolom berupa checkbox, ganti isinya jadi 'V' jika dicentang
+                            if (checkbox) {
+                                text = checkbox.checked ? "V" : "";
+                            } else {
+                                text = col.innerText.replace(/(\r\n|\n|\r)/gm, " ").trim();
+                            }
+                            text = text.replace(/"/g, '""'); // Escape kutip
+                            rowData.push(`"${text}"`);
+                        });
+                        csvContent += rowData.join(",") + "\r\n";
+                    });
+
+                    const encodedUri = encodeURI(csvContent);
+                    const link = document.createElement("a");
+                    link.setAttribute("href", encodedUri);
+                    
+                    // Generate nama file otomatis dari judul halaman
+                    const titleText = document.title.split('-')[0].trim();
+                    const fileName = titleText.replace(/[^a-zA-Z0-9]/g, '_').replace(/_+/g, '_').replace(/_$/, '') + ".csv";
+                    
+                    link.setAttribute("download", fileName);
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                });
+            }
+
+            // 2. Logika Simpan Matriks (Efek Loading)
+            const btnSave = document.getElementById('btnSaveMatriks');
+            if (btnSave) {
+                btnSave.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const originalContent = btnSave.innerHTML;
+                    btnSave.innerHTML = '<i data-lucide="loader-2" class="animate-spin"></i> Menyimpan...';
+                    btnSave.disabled = true;
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                    setTimeout(() => {
+                        alert('Data Matriks berhasil disimpan!');
+                        btnSave.innerHTML = originalContent;
+                        btnSave.disabled = false;
+                        if (typeof lucide !== 'undefined') lucide.createIcons();
+                    }, 1200);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

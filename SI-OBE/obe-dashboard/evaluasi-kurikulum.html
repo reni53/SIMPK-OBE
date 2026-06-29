@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluasi Kurikulum - SIMPK OBE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <app-sidebar></app-sidebar>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <app-navbar></app-navbar>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1>Evaluasi & Tindak Lanjut Kurikulum</h1>
+                        <p>Dokumentasi hasil evaluasi ketercapaian CPL dan rencana perbaikan (Continuous Quality Improvement).</p>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="btn btn-outline"><i data-lucide="printer"></i> Cetak Laporan CQI</button>
+                        <button class="btn btn-primary" data-modal-target="modalAddEvaluasi">
+                            <i data-lucide="plus"></i> Tambah Evaluasi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUMMARY CARDS -->
+                <div class="grid-4 stat-grid mb-4">
+                    <div class="card stat-card" style="grid-column: span 2;">
+                        <div class="stat-icon bg-gray-light"><i data-lucide="clipboard-list"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Total Evaluasi Tercatat (TA 2023/2024)</span>
+                            <h3 class="stat-value">8 Catatan</h3>
+                            <span class="stat-trend"><i data-lucide="info"></i> Periode Genap</span>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon" style="background: #FEF3C7; color: #D97706;"><i data-lucide="clock"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Menunggu Tindak Lanjut</span>
+                            <h3 class="stat-value">3</h3>
+                            <span class="stat-trend warning">Perlu peninjauan</span>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon" style="background: #D1FAE5; color: #059669;"><i data-lucide="check-circle"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Tindak Lanjut Selesai</span>
+                            <h3 class="stat-value">5</h3>
+                            <span class="stat-trend positive">Diimplementasikan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FILTER SECTION -->
+                <div class="card mb-4">
+                    <div class="grid-4" style="display: flex; gap: var(--space-3); align-items: flex-end;">
+                        <div class="form-group mb-0" style="flex: 1;">
+                            <label class="form-label">Tahun Akademik</label>
+                            <select class="form-control">
+                                <option>2022/2023</option>
+                                <option selected>2023/2024</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-0" style="flex: 1;">
+                            <label class="form-label">CPL Terkait</label>
+                            <select class="form-control">
+                                <option>Semua CPL</option>
+                                <option>CPL03</option>
+                                <option>CPL04</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-0" style="flex: 1;">
+                            <label class="form-label">Status</label>
+                            <select class="form-control">
+                                <option>Semua Status</option>
+                                <option>Menunggu Tindak Lanjut</option>
+                                <option>Selesai</option>
+                            </select>
+                        </div>
+                        <div class="form-group mb-0">
+                            <button class="btn btn-primary">Filter Data</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABEL DATA EVALUASI -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Daftar Evaluasi & Tindak Lanjut</h3>
+                        <div class="search-bar" style="width: 250px; border: 1px solid var(--border); padding: 4px 12px;">
+                            <i data-lucide="search" class="text-muted" style="width: 16px;"></i>
+                            <input type="text" placeholder="Cari masalah/temuan...">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th width="10%">Tanggal</th>
+                                    <th width="10%">CPL Terkait</th>
+                                    <th width="25%">Temuan / Hasil Evaluasi</th>
+                                    <th width="30%">Rencana Tindak Lanjut (CQI)</th>
+                                    <th width="15%">Status</th>
+                                    <th width="10%">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="font-size: 13px; color: var(--text-muted);">15 Ags 2024</td>
+                                    <td><span class="badge badge-gray">CPL04</span></td>
+                                    <td><strong>Capaian Kritis (62.5%)</strong><br><span style="font-size: 12px; color: var(--text-muted);">Nilai rata-rata mahasiswa pada mata kuliah Jaringan Komputer menurun drastis di bagian praktik arsitektur cloud.</span></td>
+                                    <td>Meningkatkan jam praktikum cloud computing dan memperbarui modul RPS dengan studi kasus AWS/GCP terkini.</td>
+                                    <td><span class="badge badge-warning">Menunggu Tindak Lanjut</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditEvaluasi"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="font-size: 13px; color: var(--text-muted);">10 Ags 2024</td>
+                                    <td><span class="badge badge-gray">CPL03</span></td>
+                                    <td><strong>Capaian Kurang Maksimal (68.0%)</strong><br><span style="font-size: 12px; color: var(--text-muted);">Pemahaman mahasiswa terkait SDLC Agile dan Scrum masih bersifat teoritis.</span></td>
+                                    <td>Mengadakan workshop/guest lecture dari praktisi industri mengenai implementasi Agile, dan menerapkannya di tugas akhir.</td>
+                                    <td><span class="badge badge-success">Selesai</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditEvaluasi"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="font-size: 13px; color: var(--text-muted);">02 Jul 2024</td>
+                                    <td><span class="badge badge-gray">CPL08</span></td>
+                                    <td><strong>Feedback Industri</strong><br><span style="font-size: 12px; color: var(--text-muted);">Alumni mengeluhkan kurangnya penggunaan tools visualisasi data modern seperti Tableau/PowerBI di perkuliahan.</span></td>
+                                    <td>Mengganti tools visualisasi bawaan dengan Tableau/PowerBI pada mata kuliah Data Mining di semester ganjil mendatang.</td>
+                                    <td><span class="badge badge-success">Selesai</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditEvaluasi"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Modal Tambah Evaluasi -->
+    <div class="modal-backdrop" id="modalAddEvaluasi">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Tambah Catatan Evaluasi</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">CPL Terkait</label>
+                        <select class="form-control">
+                            <option value="">-- Pilih CPL yang bermasalah --</option>
+                            <option value="CPL01">CPL01 - Memahami peran sistem informasi</option>
+                            <option value="CPL04">CPL04 - Perencanaan infrastruktur TI</option>
+                            <option value="CPL08">CPL08 - Tahapan data mining & visualisasi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Temuan / Kendala / Hasil Evaluasi</label>
+                        <textarea class="form-control" placeholder="Jelaskan secara detail masalah atau kendala yang ditemukan..." style="min-height: 80px;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Rencana Tindak Lanjut (Action Plan)</label>
+                        <textarea class="form-control" placeholder="Jelaskan langkah-langkah perbaikan yang akan diambil pada kurikulum/pembelajaran..." style="min-height: 80px;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Status Tindak Lanjut</label>
+                        <select class="form-control">
+                            <option value="Menunggu Tindak Lanjut">Menunggu Tindak Lanjut (Direncanakan)</option>
+                            <option value="Sedang Berjalan">Sedang Berjalan</option>
+                            <option value="Selesai">Selesai (Sudah Diimplementasikan)</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-modal-close>Batal</button>
+                <button class="btn btn-primary"><i data-lucide="save"></i> Simpan Evaluasi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Edit Evaluasi -->
+    <div class="modal-backdrop" id="modalEditEvaluasi">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Update Status Evaluasi</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted" style="margin-bottom: 16px; font-size: 13px;">Update progress perbaikan untuk kendala pada CPL04.</p>
+                <form>
+                    <div class="form-group">
+                        <label class="form-label">Status Tindak Lanjut</label>
+                        <select class="form-control">
+                            <option selected>Menunggu Tindak Lanjut</option>
+                            <option>Selesai (Sudah Diimplementasikan)</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-modal-close>Batal</button>
+                <button class="btn btn-primary"><i data-lucide="save"></i> Update Status</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App JS -->
+    <script src="../js/components.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const fixIconColors = () => {
+                document.querySelectorAll('.text-danger svg, .text-danger i').forEach(el => {
+                    el.style.color = 'var(--danger)';
+                });
+            };
+            setTimeout(fixIconColors, 50);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data RPS - SIMPK OBE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <app-sidebar></app-sidebar>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <app-navbar></app-navbar>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1>Data Rencana Pembelajaran Semester (RPS)</h1>
+                        <p>Kelola daftar dokumen RPS untuk setiap Mata Kuliah di Program Studi.</p>
+                    </div>
+                    <div class="quick-actions">
+                        <button type="button" class="btn btn-outline" id="btnExportExcel"><i data-lucide="download"></i> Export Excel</button>
+                        <button type="button" class="btn btn-primary" data-modal-target="modalAddRPS">
+                            <i data-lucide="plus"></i> Tambah RPS
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TABLE DATA -->
+                <div class="card">
+                    <div class="card-header" style="border-bottom: none; padding-bottom: 0;">
+                        <div class="search-bar" style="width: 300px; border: 1px solid var(--border);">
+                            <i data-lucide="search" class="text-muted"></i>
+                            <input type="text" placeholder="Cari RPS Mata Kuliah...">
+                        </div>
+                    </div>
+                    <div class="table-responsive mt-4">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th width="5%">No</th>
+                                    <th width="10%">Kode MK</th>
+                                    <th width="30%">Nama Mata Kuliah</th>
+                                    <th width="10%">Semester</th>
+                                    <th width="20%">Dosen Pengembang</th>
+                                    <th width="15%">Status</th>
+                                    <th width="10%">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td><strong>MK04</strong></td>
+                                    <td>PENGANTAR SISTEM INFORMASI</td>
+                                    <td>1</td>
+                                    <td>Dr. Budi Santoso</td>
+                                    <td><span class="badge badge-success" style="position:static;">Disetujui</span></td>
+                                    <td>
+                                        <div style="display:flex; gap: 4px;">
+                                            <a href="detail-rps.html" class="icon-btn" title="Lihat/Cetak RPS"><i data-lucide="printer"></i></a>
+                                            <button class="icon-btn" title="Edit Data" data-modal-target="modalEditRPS"><i data-lucide="edit"></i></button>
+                                            <button class="icon-btn text-danger" title="Hapus Data" data-modal-target="modalDeleteRPS"><i data-lucide="trash-2"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><strong>MK05</strong></td>
+                                    <td>ALGORITMA DAN PEMROGRAMAN</td>
+                                    <td>1</td>
+                                    <td>Siti Aminah, M.Kom</td>
+                                    <td><span class="badge badge-warning" style="position:static;">Draft</span></td>
+                                    <td>
+                                        <div style="display:flex; gap: 4px;">
+                                            <a href="detail-rps.html" class="icon-btn" title="Lihat/Cetak RPS"><i data-lucide="printer"></i></a>
+                                            <button class="icon-btn" title="Edit Data" data-modal-target="modalEditRPS"><i data-lucide="edit"></i></button>
+                                            <button class="icon-btn text-danger" title="Hapus Data" data-modal-target="modalDeleteRPS"><i data-lucide="trash-2"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Modal Tambah RPS -->
+    <div class="modal-backdrop" id="modalAddRPS">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Tambah Data RPS Baru</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label class="form-label">Mata Kuliah</label>
+                        <select class="form-control" id="selectAddMK">
+                            <option value="">-- Pilih Mata Kuliah --</option>
+                            <option value="MK01" data-nama="AGAMA" data-semester="1">MK01 - AGAMA</option>
+                            <option value="MK02" data-nama="PANCASILA" data-semester="1">MK02 - PANCASILA</option>
+                            <option value="MK03" data-nama="BAHASA INDONESIA" data-semester="1">MK03 - BAHASA INDONESIA</option>
+                            <option value="MK06" data-nama="LITERASI TIK" data-semester="1">MK06 - LITERASI TIK</option>
+                            <option value="MK07" data-nama="MATEMATIKA DISKRIT" data-semester="1">MK07 - MATEMATIKA DISKRIT</option>
+                            <option value="MK08" data-nama="ASWAJA" data-semester="2">MK08 - ASWAJA</option>
+                            <option value="MK15" data-nama="MANAJEMEN PROSES BISNIS" data-semester="2">MK15 - MANAJEMEN PROSES BISNIS</option>
+                            <option value="MK19" data-nama="ANALISIS DAN PERANCANGAN SISTEM INFORMASI" data-semester="3">MK19 - ANALISIS DAN PERANCANGAN SISTEM INFORMASI</option>
+                            <option value="MK21" data-nama="SISTEM DAN MANAJEMEN BASIS DATA" data-semester="3">MK21 - SISTEM DAN MANAJEMEN BASIS DATA</option>
+                            <option value="MK22" data-nama="PEMROGRAMAN WEB" data-semester="4">MK22 - PEMROGRAMAN WEB</option>
+                            <option value="MK34" data-nama="CAPSTONE PROJECT" data-semester="5">MK34 - CAPSTONE PROJECT</option>
+                        </select>
+                         <span class="text-muted" style="font-size: 11px; margin-top: 4px; display: block;">Hanya menampilkan mata kuliah yang belum memiliki RPS.</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Dosen Pengembang</label>
+                        <input type="text" class="form-control" id="inputAddDosen" placeholder="Nama dosen pengembang...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select class="form-control" id="selectAddStatus">
+                            <option value="Draft">Draft</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                <button type="button" class="btn btn-primary" id="btnSaveAddRPS"><i data-lucide="save"></i> Simpan RPS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Edit RPS -->
+    <div class="modal-backdrop" id="modalEditRPS">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Edit Data RPS</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label class="form-label">Mata Kuliah</label>
+                        <input type="text" class="form-control" id="inputEditMK" readonly style="background: var(--bg-main);">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Dosen Pengembang</label>
+                        <input type="text" class="form-control" id="inputEditDosen" placeholder="Nama dosen pengembang...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select class="form-control" id="selectEditStatus">
+                            <option value="Draft">Draft</option>
+                            <option value="Diproses">Diproses</option>
+                            <option value="Disetujui">Disetujui</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                <button type="button" class="btn btn-primary" id="btnSaveEditRPS"><i data-lucide="save"></i> Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Hapus RPS -->
+    <div class="modal-backdrop" id="modalDeleteRPS">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Hapus Data RPS</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Apakah Anda yakin ingin menghapus data RPS untuk mata kuliah <strong id="deleteTextRPS"></strong>? Data yang dihapus tidak dapat dikembalikan.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                <button type="button" class="btn btn-primary" id="btnConfirmDeleteRPS" style="background: var(--danger);"><i data-lucide="trash-2"></i> Ya, Hapus Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App JS -->
+    <script src="../js/components.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Variabel global untuk menyimpan baris yang sedang dioperasikan
+            const tableBody = document.querySelector('.table tbody');
+            let currentRowToEdit = null;
+            let currentRowToDelete = null;
+
+            // Fungsi untuk memperbaiki warna ikon Lucide yang dinamis
+            const fixIconColors = () => {
+                document.querySelectorAll('.text-danger svg, .text-danger i').forEach(el => {
+                    el.style.color = 'var(--danger)';
+                });
+            };
+            setTimeout(fixIconColors, 50);
+            
+            // Fungsi untuk menomori ulang baris tabel setelah ada data yang dihapus
+            const renumberRows = () => {
+                const allRows = tableBody.querySelectorAll('tr');
+                allRows.forEach((row, index) => {
+                    row.querySelector('td:first-child').innerText = index + 1;
+                });
+            };
+
+            // Fungsi untuk mendapatkan kelas CSS badge berdasarkan status
+            const getStatusBadgeClass = (status) => {
+                switch (status) {
+                    case 'Disetujui': return 'badge-success';
+                    case 'Draft': return 'badge-warning';
+                    case 'Diproses': return 'badge-info';
+                    default: return 'badge-gray';
+                }
+            };
+
+            // Fungsi untuk memfilter dropdown agar hanya menampilkan MK yang belum punya RPS
+            const filterMKOptions = () => {
+                const existingMKs = new Set();
+                tableBody.querySelectorAll('tr').forEach(row => {
+                    const kodeMK = row.querySelector('td:nth-child(2)').innerText.trim();
+                    if (kodeMK) {
+                        existingMKs.add(kodeMK);
+                    }
+                });
+
+                const selectMK = document.getElementById('selectAddMK');
+                selectMK.querySelectorAll('option').forEach(option => {
+                    if (option.value && existingMKs.has(option.value)) {
+                        option.style.display = 'none';
+                    } else {
+                        option.style.display = 'block';
+                    }
+                });
+            };
+
+            // --- LOGIKA UTAMA (CREATE, READ, UPDATE, DELETE) ---
+
+            // Panggil filter saat halaman pertama kali dimuat
+            filterMKOptions();
+
+            // 1. FUNGSI SIMPAN DATA BARU (CREATE)
+            const btnSaveAddRPS = document.getElementById('btnSaveAddRPS');
+            if (btnSaveAddRPS) {
+                btnSaveAddRPS.addEventListener('click', () => {
+                    const selectMK = document.getElementById('selectAddMK');
+                    const selectedOption = selectMK.options[selectMK.selectedIndex];
+                    const kodeMK = selectedOption.value;
+                    const namaMK = selectedOption.getAttribute('data-nama');
+                    const semester = selectedOption.getAttribute('data-semester');
+                    const dosen = document.getElementById('inputAddDosen').value.trim();
+                    const status = document.getElementById('selectAddStatus').value;
+
+                    if (!kodeMK || !dosen) {
+                        alert('Mohon pilih Mata Kuliah dan isi Dosen Pengembang!');
+                        return;
+                    }
+
+                    const newRow = document.createElement('tr');
+                    const badgeClass = getStatusBadgeClass(status);
+
+                    newRow.innerHTML = `
+                        <td>-</td>
+                        <td><strong>${kodeMK}</strong></td>
+                        <td>${namaMK}</td>
+                        <td>${semester}</td>
+                        <td>${dosen}</td>
+                        <td><span class="badge ${badgeClass}" style="position:static;">${status}</span></td>
+                        <td>
+                            <div style="display:flex; gap: 4px;">
+                                <a href="detail-rps.html" class="icon-btn" title="Lihat/Cetak RPS"><i data-lucide="printer"></i></a>
+                                <button class="icon-btn" title="Edit Data" data-modal-target="modalEditRPS"><i data-lucide="edit"></i></button>
+                                <button class="icon-btn text-danger" title="Hapus Data" data-modal-target="modalDeleteRPS"><i data-lucide="trash-2"></i></button>
+                            </div>
+                        </td>
+                    `;
+                    tableBody.appendChild(newRow);
+                    renumberRows();
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                    fixIconColors();
+                    document.getElementById('modalAddRPS').classList.remove('show');
+                    alert('Data RPS berhasil ditambahkan!');
+                    filterMKOptions(); // Panggil filter lagi setelah data baru ditambahkan
+                });
+            }
+
+            // 2. FUNGSI UNTUK MEMBUKA MODAL & MENGISI DATA (READ)
+            tableBody.addEventListener('click', (e) => {
+                const btnEdit = e.target.closest('[data-modal-target="modalEditRPS"]');
+                const btnDelete = e.target.closest('[data-modal-target="modalDeleteRPS"]');
+
+                if (btnEdit) {
+                    currentRowToEdit = btnEdit.closest('tr');
+                    const cells = currentRowToEdit.querySelectorAll('td');
+                    document.getElementById('inputEditMK').value = `${cells[1].innerText.trim()} - ${cells[2].innerText.trim()}`;
+                    document.getElementById('inputEditDosen').value = cells[4].innerText.trim();
+                    const currentStatus = cells[5].innerText.trim();
+                    document.getElementById('selectEditStatus').value = currentStatus;
+                    document.getElementById('modalEditRPS').classList.add('show');
+                }
+
+                if (btnDelete) {
+                    currentRowToDelete = btnDelete.closest('tr');
+                    document.getElementById('deleteTextRPS').innerText = currentRowToDelete.querySelector('td:nth-child(3)').innerText.trim();
+                    document.getElementById('modalDeleteRPS').classList.add('show');
+                }
+            });
+
+            // 3. FUNGSI SIMPAN PERUBAHAN (UPDATE)
+            const btnSaveEditRPS = document.getElementById('btnSaveEditRPS');
+            if (btnSaveEditRPS) {
+                btnSaveEditRPS.addEventListener('click', () => {
+                    if (currentRowToEdit) {
+                        const cells = currentRowToEdit.querySelectorAll('td');
+                        cells[4].innerText = document.getElementById('inputEditDosen').value.trim();
+                        const newStatus = document.getElementById('selectEditStatus').value;
+                        const badgeClass = getStatusBadgeClass(newStatus);
+                        cells[5].innerHTML = `<span class="badge ${badgeClass}" style="position:static;">${newStatus}</span>`;
+                        document.getElementById('modalEditRPS').classList.remove('show');
+                        alert('Data RPS berhasil diperbarui!');
+                    }
+                });
+            }
+
+            // 4. FUNGSI KONFIRMASI HAPUS (DELETE)
+            const btnConfirmDeleteRPS = document.getElementById('btnConfirmDeleteRPS');
+            if (btnConfirmDeleteRPS) {
+                btnConfirmDeleteRPS.addEventListener('click', () => {
+                    if (currentRowToDelete) {
+                        currentRowToDelete.remove();
+                        document.getElementById('modalDeleteRPS').classList.remove('show');
+                        renumberRows();
+                        alert('Data RPS berhasil dihapus!');
+                    }
+                });
+            }
+
+            // --- PENGENDALI MODAL ---
+            // Logika ini secara spesifik menangani tombol "Tambah RPS" di header
+            const mainAddButton = document.querySelector('.quick-actions [data-modal-target="modalAddRPS"]');
+            if (mainAddButton) {
+                mainAddButton.addEventListener('click', (e) => {
+                    e.preventDefault(); // Mencegah perilaku default jika ada
+                    
+                    // 1. Siapkan form
+                    filterMKOptions(); // Pastikan daftar MK ter-update
+                    document.getElementById('selectAddMK').value = '';
+                    document.getElementById('inputAddDosen').value = '';
+                    document.getElementById('selectAddStatus').value = 'Draft'; // Set default ke Draft
+
+                    // 2. Tampilkan modal
+                    document.getElementById('modalAddRPS').classList.add('show');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

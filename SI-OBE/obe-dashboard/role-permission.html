@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role & Permission - SIMPK OBE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <app-sidebar></app-sidebar>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <app-navbar></app-navbar>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1>Role & Permission</h1>
+                        <p>Atur hak akses (Create, Read, Update, Delete) ke berbagai modul sistem berdasarkan peran pengguna.</p>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="btn btn-outline"><i data-lucide="rotate-ccw"></i> Reset Default</button>
+                        <button class="btn btn-primary" id="btnSavePermission"><i data-lucide="save"></i> Simpan Hak Akses</button>
+                    </div>
+                </div>
+
+                <!-- MATRIX ROLE PERMISSION -->
+                <div class="card" style="padding: 0; overflow: hidden;">
+                    <div class="table-responsive">
+                        <table class="matrix-table">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 250px;">Modul / Hak Akses</th>
+                                    <th>Admin Universitas</th>
+                                    <th>Fakultas / Dekan</th>
+                                    <th>Kaprodi</th>
+                                    <th>Tim Kurikulum</th>
+                                    <th>Dosen / DPA</th>
+                                    <th>Mahasiswa</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Grup Modul: Kurikulum -->
+                                <tr class="table-group-header">
+                                    <td colspan="7" style="text-align: left; position: static;">Kurikulum & Master Data</td>
+                                </tr>
+                                <tr>
+                                    <td>Kelola PL, CPL, BK, MK (CRUD)</td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td>Validasi & Penguncian Data</td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                
+                                <!-- Grup Modul: Pembelajaran -->
+                                <tr class="table-group-header">
+                                    <td colspan="7" style="text-align: left; position: static;">Pembelajaran & Evaluasi</td>
+                                </tr>
+                                <tr>
+                                    <td>Menyusun Data RPS (CRUD)</td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td>Input Nilai / Pengukuran CPL</td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td>Evaluasi & Rekap Kurikulum</td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+
+                                <!-- Grup Modul: Monitoring & Laporan -->
+                                <tr class="table-group-header">
+                                    <td colspan="7" style="text-align: left; position: static;">Monitoring & Laporan</td>
+                                </tr>
+                                <tr>
+                                    <td>Monitoring Seluruh Universitas</td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td>Monitoring Capaian Prodi</td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td>Lihat & Download Laporan</td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- App JS -->
+    <script src="../js/components.js"></script>
+    <script src="../js/app.js"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const btnSave = document.getElementById('btnSavePermission');
+            const btnReset = document.querySelector('.btn-outline');
+            
+            // Efek animasi simpan data
+            if (btnSave) {
+                btnSave.addEventListener('click', () => {
+                    const originalContent = btnSave.innerHTML;
+                    btnSave.innerHTML = '<i data-lucide="loader-2" class="animate-spin"></i> Menyimpan...';
+                    btnSave.disabled = true;
+                    lucide.createIcons();
+                    
+                    setTimeout(() => {
+                        btnSave.innerHTML = '<i data-lucide="check"></i> Tersimpan';
+                        lucide.createIcons();
+                        
+                        setTimeout(() => {
+                            btnSave.innerHTML = originalContent;
+                            btnSave.disabled = false;
+                            lucide.createIcons();
+                        }, 2000);
+                    }, 1000);
+                });
+            }
+            
+            // Logika reset form checkbox bisa ditambahkan di dalam btnReset
+        });
+    </script>
+</body>
+</html>

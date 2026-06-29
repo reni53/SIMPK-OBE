@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemetaan PL ↔ CPL - SIMPK OBE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <app-sidebar></app-sidebar>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <app-navbar></app-navbar>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1>Pemetaan CPL ↔ PL</h1>
+                        <p>Pemetaan (Mapping) antara Profil Lulusan dengan Capaian Pembelajaran Lulusan.</p>
+                    </div>
+                    <div class="quick-actions">
+                        <button type="button" class="btn btn-outline" id="btnExportExcel"><i data-lucide="download"></i> Export Excel</button>
+                        <button type="button" class="btn btn-primary" id="btnSaveMatriks"><i data-lucide="save"></i> Simpan Matriks</button>
+                    </div>
+                </div>
+
+                <!-- MATRIX DATA -->
+                <div class="card" style="padding: 0; overflow: visible;">
+                    <div class="table-responsive" style="max-height: 70vh;">
+                        <table class="matrix-table">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 50px; position: static; text-align: center; border-right: 1px solid var(--border);">No</th>
+                                    <th width="10%" style="border-right: 2px solid var(--border);">Kode CPL</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="lulusan memiliki kemampuan untuk merencanakan, menganalisis, merancang, membangun, mengujicoba, menerapkan, dan mengevaluasi sistem informasi (bidang x) dalam sebuah proyek yang selaras dengan tujuan organisasi (peta okupasi dalam KKNI Bidang TIK dan IS2020)">PL1</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="lulusan memiliki kemampuan memahami, menerapkan, dan mengintegrasikan model bisnis dengan menggunakan metode dan berbagai teknik peningkatan bisnis proses yang mendatangkan suatu nilai tambah bagi organisasi (peta okupasi dalam KKNI Bidang TIK dan IS2020)">PL2</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="Lulusan memiliki kemampuan untuk mengolah, menganalisis, dan menyajikan data yang dikembangkan dengan konsep big data dan business intelligence untuk membantu dalam proses pengambilan keputusan (peta okupasi dalam KKNI Bidang TIK)">PL3</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="Lulusan memiliki sikap religius, beretika, dan peka terhadap lingkungan sosial sebagai seorang warga negara dengan berlandaskan nilai ahlussunah waljamaah (Aswaja).">PL4</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="Lulusan memiliki kemampuan berpikir kritis dan inovatif, bekerja mandiri, membuat keputusan tepat, mendokumentasikan data dengan benar, menyusun karya ilmiah, berkomunikasi efektif, membangun jaringan kerja, bertanggung jawab atas hasil tim, dan mengelola pembelajaran secara mandiri sesuai bidang keahliannya">PL5</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="min-width: 50px; position: static; text-align: center; border-right: 1px solid var(--border);">1</td>
+                                    <td class="tooltip tooltip-right" data-tooltip="Mampu memahami, menganalisis, dan menilai konsep dasar dan peran sistem informasi dalam mengelola data dan memberikan rekomendasi pengambilan keputusan pada proses dan sistem organisasi." style="border-right: 2px solid var(--border);"><strong>CPL01</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                </tr>
+                                <tr>
+                                    <td style="min-width: 50px; position: static; text-align: center; border-right: 1px solid var(--border);">2</td>
+                                    <td class="tooltip tooltip-right" data-tooltip="Mampu merancang dan menggunakan database, serta mengolah dan menganalisa data dengan alat dan teknik pengolahan data" style="border-right: 2px solid var(--border);"><strong>CPL02</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td style="min-width: 50px; position: static; text-align: center; border-right: 1px solid var(--border);">3</td>
+                                    <td class="tooltip tooltip-right" data-tooltip="Mampu memahami dan menggunakan berbagai metodologi pengembangan sistem beserta alat pemodelan sistem dan menganalisa kebutuhan pengguna dalam membangun sistem informasi untuk mencapai tujuan organisasi" style="border-right: 2px solid var(--border);"><strong>CPL03</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td style="min-width: 50px; position: static; text-align: center; border-right: 1px solid var(--border);">4</td>
+                                    <td class="tooltip tooltip-right" data-tooltip="Mampu membuat perencanaan infrastruktur TI, arsitektur jaringan, layanan fisik dan cloud, menganalisa konsep identifikasi, otentikasi, otorisasi akses dalam konteks melindungi orang dan perangkat" style="border-right: 2px solid var(--border);"><strong>CPL04</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td style="min-width: 50px; position: static; text-align: center; border-right: 1px solid var(--border);">5</td>
+                                    <td class="tooltip tooltip-right" data-tooltip="Mampu memahami dan menerapkan kode etik dalam penggunaan informasi dan data pada perancangan, implementasi, dan penggunaan suatu sistem" style="border-right: 2px solid var(--border);"><strong>CPL05</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                </tr>
+                                <tr>
+                                    <td style="min-width: 50px; position: static; text-align: center; border-right: 1px solid var(--border);">6</td>
+                                    <td class="tooltip tooltip-right" data-tooltip="Memiliki kemampuan merencanakan, menerapkan, memelihara dan meningkatkan sistem informasi organisasi untuk mencapai tujuan dan sasaran organisasi yang strategis baik jangka pendek maupun jangka panjang." style="border-right: 2px solid var(--border);"><strong>CPL06</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td style="min-width: 50px; position: static; text-align: center; border-right: 1px solid var(--border);">7</td>
+                                    <td class="tooltip tooltip-right" data-tooltip="Mampu memahami, mengidentifikasi dan menerapkan konsep, teknik dan metodologi manajemen proyek sistem informasi." style="border-right: 2px solid var(--border);"><strong>CPL07</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td style="min-width: 50px; position: static; text-align: center; border-right: 1px solid var(--border);">8</td>
+                                    <td class="tooltip tooltip-right" data-tooltip="Mampu memahami dan menerapkan konsep, metode, teknik, dan tahapan data mining serta visualisasi data dalam pengolahan data, pengorganisasian data, dan penyajian informasi yang efektif, efisien, dan estetik" style="border-right: 2px solid var(--border);"><strong>CPL08</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td style="min-width: 50px; position: static; text-align: center; border-right: 1px solid var(--border);">9</td>
+                                    <td class="tooltip tooltip-right" data-tooltip="Mampu memahami dan menerapkan model sistem, metode dan berbagai teknik peningkatan bisnis proses, peluang inovasi digital dalam pengelolaan bisnis bidang kesehatan yang memanfaatkan teknologi" style="border-right: 2px solid var(--border);"><strong>CPL09</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td style="min-width: 50px; position: static; text-align: center; border-right: 1px solid var(--border);">10</td>
+                                    <td class="tooltip tooltip-right" data-tooltip="Mampu menunjukkan sikap profesionalitas, integritas, dan berjati diri islami yang dilengkapi dengan kemampuan komunikasi, kepemimpinan, bekerja sama dan bertanggung jawab atas pekerjaan di bidang keahliannya, bermasyarakat, berbangsa, dan bernegara sebagai warga negara yang bangga dan cinta tanah air berlandaskan nilai ahlus sunah waljamahah" style="border-right: 2px solid var(--border);"><strong>CPL10</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td style="min-width: 50px; position: static; text-align: center; border-right: 1px solid var(--border);">11</td>
+                                    <td class="tooltip tooltip-right" data-tooltip="Mampu menunjukkan sikap taat hukum, disiplin, dan menghargai keanekaragaman melalui internalisasi nilai, norma, etika akademik, semangat kemandirian, kejuangan, dan kewirausahaan" style="border-right: 2px solid var(--border);"><strong>CPL11</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td style="min-width: 50px; position: static; text-align: center; border-right: 1px solid var(--border);">12</td>
+                                    <td class="tooltip tooltip-right" data-tooltip="Mampu menunjukkan kinerja mandiri, bermutu, terukur, berfikir logis, kritis, sistematis, dan inovatif, komunikatif dalam mengembangkan ilmu pengetahuan yang memperhatikan nilai humaniora sesuai bidang keahliannya" style="border-right: 2px solid var(--border);"><strong>CPL12</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                </tr>
+                                <tr>
+                                    <td style="min-width: 50px; position: static; text-align: center; border-right: 1px solid var(--border);">13</td>
+                                    <td class="tooltip tooltip-right" data-tooltip="Mampu mengkaji implikasi pengembangan ilmu pengetahuan dengan menerapkan keahliannya dalam rangka menghasilkan solusi, menyusun deskripsi saintifik hasil kajian dalam bentuk laporan ilmiah yang sahih dan original dan memelihara serta mengembangan jaringan kerja dengan pembimbing, kolega, sejawat baik di dalam maupun di luar lembaga" style="border-right: 2px solid var(--border);"><strong>CPL13</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                </tr>
+                                <tr>
+                                    <td style="min-width: 50px; position: static; text-align: center; border-right: 1px solid var(--border);">14</td>
+                                    <td class="tooltip tooltip-right" data-tooltip="Mampu melakukan evaluasi diri dan supervisi terhadap penyelesaian pekerjaan sebagai wujud tanggung jawab atas pencapaian hasil kelompok kerja" style="border-right: 2px solid var(--border);"><strong>CPL14</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- App JS -->
+    <script src="../js/components.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // 1. Logika Export Matriks ke Excel (CSV)
+            const btnExport = document.getElementById('btnExportExcel');
+            if (btnExport) {
+                btnExport.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const table = document.querySelector('.matrix-table');
+                    if (!table) return;
+
+                    let csvContent = "data:text/csv;charset=utf-8,";
+                    const rows = table.querySelectorAll('tr');
+                    
+                    rows.forEach(row => {
+                        const cols = row.querySelectorAll('th, td');
+                        const rowData = [];
+                        cols.forEach(col => {
+                            let text = "";
+                            const checkbox = col.querySelector('input[type="checkbox"]');
+                            // Jika kolom berupa checkbox, ganti isinya jadi 'V' jika dicentang
+                            if (checkbox) {
+                                text = checkbox.checked ? "V" : "";
+                            } else {
+                                text = col.innerText.replace(/(\r\n|\n|\r)/gm, " ").trim();
+                            }
+                            text = text.replace(/"/g, '""'); // Escape kutip
+                            rowData.push(`"${text}"`);
+                        });
+                        csvContent += rowData.join(",") + "\r\n";
+                    });
+
+                    const encodedUri = encodeURI(csvContent);
+                    const link = document.createElement("a");
+                    link.setAttribute("href", encodedUri);
+                    link.setAttribute("download", "Matriks_CPL_PL.csv");
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                });
+            }
+
+            // 2. Logika Simpan Matriks (Efek Loading)
+            const btnSave = document.getElementById('btnSaveMatriks');
+            if (btnSave) {
+                btnSave.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const originalContent = btnSave.innerHTML;
+                    
+                    btnSave.innerHTML = '<i data-lucide="loader-2" class="animate-spin"></i> Menyimpan...';
+                    btnSave.disabled = true;
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                    
+                    setTimeout(() => {
+                        alert('Data Matriks Pemetaan CPL ↔ PL berhasil disimpan!');
+                        btnSave.innerHTML = originalContent;
+                        btnSave.disabled = false;
+                        if (typeof lucide !== 'undefined') lucide.createIcons();
+                    }, 1200); // Simulasi delay jaringan 1.2 detik
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMPK OBE - Dashboard</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <app-sidebar></app-sidebar>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <app-navbar></app-navbar>
+
+            <!-- DASHBOARD CONTENT -->
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1>Dashboard Akademik</h1>
+                        <p>Pantau ketercapaian OBE dan performa kurikulum program studi.</p>
+                    </div>
+                </div>
+
+                <!-- STAT CARDS -->
+                <div class="grid-4 stat-grid">
+                    <div class="card stat-card">
+                        <div class="stat-icon bg-blue-light"><i data-lucide="target" class="text-primary"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Total CPL</span>
+                            <h3 class="stat-value">14</h3>
+                            <span class="stat-trend positive"><i data-lucide="trending-up"></i> Kurikulum OBE</span>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon bg-gray-light"><i data-lucide="book-open"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Total Mata Kuliah</span>
+                            <h3 class="stat-value">66</h3>
+                            <span class="stat-trend">Total 145 SKS</span>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon bg-gray-light"><i data-lucide="file-text"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">RPS Tersedia</span>
+                            <h3 class="stat-value">45</h3>
+                            <span class="stat-trend warning"><i data-lucide="alert-circle"></i> 21 Perlu Update</span>
+                        </div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-icon bg-blue-light"><i data-lucide="award" class="text-primary"></i></div>
+                        <div class="stat-details">
+                            <span class="stat-title">Rata-rata Capaian CPL</span>
+                            <h3 class="stat-value">78.5%</h3>
+                            <span class="stat-trend positive"><i data-lucide="trending-up"></i> +2.4% Semester ini</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHARTS SECTION -->
+                <div class="grid-12 mt-4">
+                    <!-- Radar Chart -->
+                    <div class="card col-span-5">
+                        <div class="card-header">
+                            <h3>Sebaran Ketercapaian CPL</h3>
+                            <button class="icon-btn"><i data-lucide="more-horizontal"></i></button>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="cplRadarChart" height="250"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Bar Chart -->
+                    <div class="card col-span-7">
+                        <div class="card-header">
+                            <h3>Trend Ketercapaian per Semester</h3>
+                            <select class="select-sm">
+                                <option>Ganjil 2023/2024</option>
+                                <option>Genap 2023/2024</option>
+                            </select>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="trendBarChart" height="170"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABLE SECTION -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h3>Mata Kuliah Kritis (Capaian Rendah)</h3>
+                        <button class="btn btn-outline btn-sm">Lihat Semua</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Kode MK</th>
+                                    <th>Nama Mata Kuliah</th>
+                                    <th>Semester</th>
+                                    <th>CPL Terkait</th>
+                                    <th>Rata-rata Capaian</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>MK27</td>
+                                    <td>DESAIN DAN MANAJEMEN JARINGAN KOMPUTER</td>
+                                    <td>4</td>
+                                    <td><span class="badge badge-gray">CPL04</span></td>
+                                    <td>
+                                        <div class="progress-wrapper">
+                                            <div class="progress-bar"><div class="progress-fill warning" style="width: 58%"></div></div>
+                                            <span>58%</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-warning">Perlu Evaluasi</span></td>
+                                    <td>
+                                        <button class="icon-btn"><i data-lucide="edit"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>MK11</td>
+                                    <td>MANAJEMEN DATA</td>
+                                    <td>2</td>
+                                    <td><span class="badge badge-gray">CPL02</span> <span class="badge badge-gray">CPL08</span></td>
+                                    <td>
+                                        <div class="progress-wrapper">
+                                            <div class="progress-bar"><div class="progress-fill danger" style="width: 45%"></div></div>
+                                            <span>45%</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge badge-danger">Kritis</span></td>
+                                    <td>
+                                        <button class="icon-btn"><i data-lucide="edit"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    
+    <!-- App JS -->
+    <script src="../js/components.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+</html>

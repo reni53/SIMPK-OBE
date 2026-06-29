@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data CPL SN-DIKTI - SIMPK OBE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <app-sidebar></app-sidebar>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <app-navbar></app-navbar>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1>Data Capaian Pembelajaran Lulusan (CPL) SN-DIKTI</h1>
+                        <p>Standar acuan Capaian Pembelajaran Lulusan berdasarkan Standar Nasional Pendidikan Tinggi.</p>
+                    </div>
+                    <div class="quick-actions">
+                        <button type="button" class="btn btn-outline" id="btnImportExcel"><i data-lucide="upload"></i> Import Excel</button>
+                        <button type="button" class="btn btn-outline" id="btnExportExcel"><i data-lucide="download"></i> Export Excel</button>
+                        <button type="button" class="btn btn-primary" id="btnOpenAddCPL" data-modal-target="modalAddCPL">
+                            <i data-lucide="plus"></i> Tambah CPL
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TABLE DATA -->
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th width="5%">No</th>
+                                    <th width="15%">CPL SN-DIKTI</th>
+                                    <th>Deskripsi</th>
+                                    <th width="10%">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- A. SIKAP -->
+                                <tr class="table-group-header">
+                                    <td colspan="3" style="text-align: left; position: static;">A. SIKAP (S)</td>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td><strong>CPL-S01</strong></td>
+                                    <td>Bertakwa kepada Tuhan Yang Maha Esa dan mampu menunjukkan sikap religius.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><strong>CPL-S02</strong></td>
+                                    <td>Menjunjung tinggi nilai kemanusiaan dalam menjalankan tugas berdasarkan agama, moral dan etika.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><strong>CPL-S03</strong></td>
+                                    <td>Berkontribusi dalam peningkatan mutu kehidupan bermasyarakat, berbangsa, dan bernegara berdasarkan Pancasila.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><strong>CPL-S04</strong></td>
+                                    <td>Berperan sebagai warga negara yang bangga dan cinta tanah air, memiliki nasionalisme serta rasa tanggungjawab pada negara dan bangsa.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><strong>CPL-S05</strong></td>
+                                    <td>Menghargai keanekaragaman budaya, pandangan, agama, dan kepercayaan, serta pendapat atau temuan orisinal orang lain.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td><strong>CPL-S06</strong></td>
+                                    <td>Bekerja sama dan memiliki kepekaan sosial serta kepedulian terhadap masyarakat dan lingkungan.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td><strong>CPL-S07</strong></td>
+                                    <td>Taat hukum dan disiplin dalam kehidupan bermasyarakat dan bernegara.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td><strong>CPL-S08</strong></td>
+                                    <td>Menginternalisasi nilai, norma, dan etika akademik.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td><strong>CPL-S09</strong></td>
+                                    <td>Menunjukkan sikap bertanggungjawab atas pekerjaan di bidang keahliannya secara mandiri.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td><strong>CPL-S10</strong></td>
+                                    <td>Menginternalisasi semangat kemandirian, kejuangan, dan kewirausahaan.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>11</td>
+                                    <td><strong>CPL-S11</strong></td>
+                                    <td>Menginternalisasi nilai-nilai ahlussunah waljamaah (Aswaja).</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+
+                                <!-- B. KETERAMPILAN UMUM -->
+                                <tr class="table-group-header">
+                                    <td colspan="3" style="text-align: left; position: static;">B. KETERAMPILAN UMUM (KU)</td>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td><strong>CPL-KU01</strong></td>
+                                    <td>Mampu menerapkan pemikiran logis, kritis, sistematis, dan inovatif dalam konteks pengembangan atau implementasi ilmu pengetahuan dan teknologi yang memperhatikan dan menerapkan nilai humaniora yang sesuai dengan bidang keahliannya.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><strong>CPL-KU02</strong></td>
+                                    <td>Mampu menunjukkan kinerja mandiri, bermutu, dan terukur.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><strong>CPL-KU03</strong></td>
+                                    <td>Mampu mengkaji implikasi pengembangan atau implementasi ilmu pengetahuan teknologi yang memperhatikan dan menerapkan nilai humaniora sesuai dengan keahliannya berdasarkan kaidah, tata cara dan etika ilmiah dalam rangka menghasilkan solusi, gagasan, desain atau kritik seni, menyusun deskripsi saintifik hasil kajiannya dalam bentuk skripsi atau laporan tugas akhir, dan mengunggahnya dalam laman perguruan tinggi.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><strong>CPL-KU04</strong></td>
+                                    <td>Menyusun deskripsi saintifik hasil kajian tersebut di atas dalam bentuk skripsi atau laporan tugas akhir, dan mengunggahnya dalam laman perguruan tinggi.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><strong>CPL-KU05</strong></td>
+                                    <td>Mampu mengambil keputusan secara tepat dalam konteks penyelesaian masalah di bidang keahliannya, berdasarkan hasil analisis informasi dan data.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td><strong>CPL-KU06</strong></td>
+                                    <td>Mampu memelihara dan mengembangkan jaringan kerja dengan pembimbing, kolega, sejawat baik di dalam maupun di luar lembaganya.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td><strong>CPL-KU07</strong></td>
+                                    <td>Mampu bertanggungjawab atas pencapaian hasil kerja kelompok dan melakukan supervisi dan evaluasi terhadap penyelesaian pekerjaan yang ditugaskan kepada pekerja yang berada di bawah tanggungjawabnya.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td><strong>CPL-KU08</strong></td>
+                                    <td>Mampu melakukan proses evaluasi diri terhadap kelompok kerja yang berada dibawah tanggung jawabnya, dan mampu mengelola pembelajaran secara mandiri.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td><strong>CPL-KU09</strong></td>
+                                    <td>Mampu mendokumentasikan, menyimpan, mengamankan, dan menemukan kembali data untuk menjamin kesahihan dan mencegah plagiasi.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td><strong>CPL-KU10</strong></td>
+                                    <td>Berkomunikasi secara efektif dalam berbagai konteks profesional.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+
+                                <!-- C. KETERAMPILAN KHUSUS -->
+                                <tr class="table-group-header">
+                                    <td colspan="3" style="text-align: left; position: static;">C. KETERAMPILAN KHUSUS (KK)</td>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td><strong>CPL-KK01</strong></td>
+                                    <td>Mampu membangun, mengelola, menggunakan dan mengamankan database dengan alat dan teknik dalam sistem basis data yang akan menghasilkan model relasional.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><strong>CPL-KK02</strong></td>
+                                    <td>Mampu membuat perencanaan infrastruktur TI, arsitektur jaringan, layanan fisik dan cloud, menganalisa konsep identifikasi, otentikasi, otorisasi akses dalam konteks melindungi orang dan perangkat.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><strong>CPL-KK03</strong></td>
+                                    <td>Mampu menerapkan metodologi pengembangan sistem informasi beserta alat pemodelannya meliputi pengembangan sistem berorientasi objek, system development life cycle (SDLC).</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><strong>CPL-KK04</strong></td>
+                                    <td>Mampu menerapkan dasar logika, prinsip matematika, ekspresi, aspek modular, linearitas dan non-linearitas struktur data pada pemrograman perangkat lunak.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><strong>CPL-KK05</strong></td>
+                                    <td>Mampu memahami, menerapkan kode etik dalam penggunaan informasi dan data pada perancangan, implementasi, dan penggunaan suatu sistem.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td><strong>CPL-KK06</strong></td>
+                                    <td>Memiliki kemampuan merencanakan, menerapkan, memelihara dan meningkatkan sistem informasi organisasi untuk mencapai tujuan dan sasaran organisasi yang strategis baik jangka pendek maupun jangka panjang.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td><strong>CPL-KK07</strong></td>
+                                    <td>Memiliki kemampuan untuk memantau, mengevaluasi dan mengendalikan sumberdaya sistem informasi untuk memastikan keselarasan, pencapaian dan sasaran strategis organisasi.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td><strong>CPL-KK08</strong></td>
+                                    <td>Mampu membangun perangkat lunak dalam sebuah proyek sistem informasi.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td><strong>CPL-KK09</strong></td>
+                                    <td>Mampu menerapkan paradigma pemrograman berorientasi objek secara fundamental berdasarkan object, kelas, pewarisan, enkapsulasi, abstraksi dan polimorfisme.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td><strong>CPL-KK10</strong></td>
+                                    <td>Mampu menerapkan fungsi dan bahasa pemrograman serta memperhatikan aspek keamanan pada aplikasi berbasis web di sisi client dan server.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>11</td>
+                                    <td><strong>CPL-KK11</strong></td>
+                                    <td>Mampu menerapkan fungsi dan bahasa pemrograman pada aplikasi berbasis perangkat bergerak.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>12</td>
+                                    <td><strong>CPL-KK12</strong></td>
+                                    <td>Mampu menerapkan konsep, metode dan teknik dalam merancang UI/UX.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>13</td>
+                                    <td><strong>CPL-KK13</strong></td>
+                                    <td>Memiliki kemampuan pengolahan data yaitu pemfilteran, agregasi dan pengorganisasian serta menyajikan informasi yang efektif, efisien, estetik dalam analisis dan visualisasi data.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>14</td>
+                                    <td><strong>CPL-KK14</strong></td>
+                                    <td>Memiliki kemampuan dalam mengidentifikasi, menilai, menganalisis dan memberikan rekomendasi terkait manajemen risiko teknologi informasi dalam organisasi.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>15</td>
+                                    <td><strong>CPL-KK15</strong></td>
+                                    <td>Memiliki kemampuan dalam pengelolaan bisnis dengan memanfaatkan teknologi informasi.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>16</td>
+                                    <td><strong>CPL-KK16</strong></td>
+                                    <td>Memiliki kemampuan dalam melakukan fungsi klasifikasi, klasterisasi, regresi, deteksi anomali, pembelajaran atura asosiasi, perangkuman, baik secara deskriptif maupun prediktif di dalam memahami masalah data secara tepat.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+
+                                <!-- D. PENGETAHUAN -->
+                                <tr class="table-group-header">
+                                    <td colspan="3" style="text-align: left; position: static;">D. PENGETAHUAN (P)</td>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td><strong>CPL-P01</strong></td>
+                                    <td>Mampu memahami, menganalisis, dan menilai konsep dasar dan peran sistem informasi dalam mengelola data dan memberikan rekomendasi pengambilan keputusan pada proses dan sistem organisasi.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><strong>CPL-P02</strong></td>
+                                    <td>Mampu memahami dan menjelaskan konsep basis data, struktur data dan visualisasi data secara menyeluruh.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><strong>CPL-P03</strong></td>
+                                    <td>Mampu memahami dan menjelaskan konsep infrastruktur TI, arsitektur jaringan, layanan fisik dan cloud untuk menganalisa konsep identifikasi, otentikasi, otorisasi akses dalam konteks melindungi orang dan perangkat.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><strong>CPL-P04</strong></td>
+                                    <td>Mampu memahami dan menjelaskan metodologi pengembangan sistem informasi mulai dari pengembangan sistem berorientasi objek, software development life cycle (SDLC), dan pengembangan agile.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><strong>CPL-P05</strong></td>
+                                    <td>Mampu memahami dan menjelaskan dasar logika, prinsip matematika, ekspresi, aspek modular, linearitas dan non-linearitas struktur data pada perangkat lunak.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td><strong>CPL-P06</strong></td>
+                                    <td>Mampu memahami dan mengkaji dasar hukum kode etik dalam penggunaan informasi dan data pada perancangan, implementasi, dan penggunaan suatu sistem.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td><strong>CPL-P07</strong></td>
+                                    <td>Mampu memahami dan menjelaskan konsep perencanaan strategis, resiko organisasi, serta kerangka kerja tata kelola sistem informasi.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td><strong>CPL-P08</strong></td>
+                                    <td>Mampu memahami konsep, teknik pada manajemen proyek untuk memenuhi business requirement berdasarkan kriteria pengambilan keputusan.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td><strong>CPL-P09</strong></td>
+                                    <td>Mampu memahami, mengidentifikasi, merekomendasikan kebutuhan bisnis terhadap dampak penggunaan teknologi di dalam masyarakat dan bisnis.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td><strong>CPL-P10</strong></td>
+                                    <td>Mampu memahami permasalahan bisnis berdasarkan analisis data di dalam organisasi sebagai pendukung pengambilan keputusan.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>11</td>
+                                    <td><strong>CPL-P11</strong></td>
+                                    <td>Mampu memahami konsep, metode, teknik dan tahapan data mining serta visualisasi data sebagai pengetahuan yang berkaitan dengan teknologi informasi.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>12</td>
+                                    <td><strong>CPL-P12</strong></td>
+                                    <td>Mampu memahami fungsi dan bahasa pemrograman serta memperhatikan aspek keamanan pada aplikasi berbasis web di sisi client dan server.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>13</td>
+                                    <td><strong>CPL-P13</strong></td>
+                                    <td>Mampu memahami fungsi dan bahasa pemrograman pada aplikasi berbasis perangkat bergerak.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>14</td>
+                                    <td><strong>CPL-P14</strong></td>
+                                    <td>Mampu memahami konsep, metode dan teknik dalam merancang UI/UX.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>15</td>
+                                    <td><strong>CPL-P15</strong></td>
+                                    <td>Mampu memahami dan melihat peluang inovasi digital untuk mengembangkan model bisnis digital yang baru.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>16</td>
+                                    <td><strong>CPL-P16</strong></td>
+                                    <td>Mampu memahami model sistem, metode dan berbagai teknik peningkatan bisnis proses yang mendatangkan suatu nilai untuk organisasi.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>17</td>
+                                    <td><strong>CPL-P17</strong></td>
+                                    <td>Memiliki pemahaman mengenai dasar-dasar bisnis dan pengetahuan pendukung lainnya yang berkaitan dengan teknologi informasi.</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Modal Tambah CPL -->
+    <div class="modal-backdrop" id="modalAddCPL">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Tambah CPL SN-DIKTI</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label class="form-label">Kategori CPL</label>
+                        <select class="form-control" id="inputAddKategoriCPL">
+                            <option value="S">Sikap (S)</option>
+                            <option value="KU">Keterampilan Umum (KU)</option>
+                            <option value="KK">Keterampilan Khusus (KK)</option>
+                            <option value="P">Pengetahuan (P)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Kode CPL</label>
+                        <input type="text" class="form-control" id="inputAddKodeCPL" placeholder="Contoh: CPL-S12">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Deskripsi CPL</label>
+                        <textarea class="form-control" id="inputAddDescCPL" placeholder="Masukkan deskripsi CPL..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                <button type="button" class="btn btn-primary" id="btnSaveAddCPL"><i data-lucide="save"></i> Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Edit CPL -->
+    <div class="modal-backdrop" id="modalEditCPL">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Edit CPL SN-DIKTI</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label class="form-label">Kode CPL</label>
+                        <input type="text" class="form-control" id="inputEditKodeCPL" readonly style="background: var(--bg-main);">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Deskripsi CPL</label>
+                        <textarea class="form-control" id="inputEditDescCPL" style="min-height: 100px;"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                <button type="button" class="btn btn-primary" id="btnSaveEditCPL"><i data-lucide="save"></i> Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Hapus CPL -->
+    <div class="modal-backdrop" id="modalDeleteCPL">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Hapus CPL SN-DIKTI</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Apakah Anda yakin ingin menghapus data <strong id="deleteTextCPL"></strong>? Data yang dihapus tidak dapat dikembalikan.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                <button type="button" class="btn btn-primary" style="background: var(--danger);" id="btnConfirmDeleteCPL"><i data-lucide="trash-2"></i> Ya, Hapus Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Import CPL -->
+    <div class="modal-backdrop" id="modalImportCPL">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Import CPL SN-DIKTI dari Excel</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted" style="font-size: 13px; margin-bottom: 16px;">
+                    Upload file Excel (.xlsx, .csv) untuk menambahkan atau memperbarui data CPL SN-DIKTI.
+                </p>
+                <div class="form-group">
+                    <label for="fileUpload" class="form-label">Pilih File Excel</label>
+                    <input type="file" class="form-control" id="fileUpload" accept=".xlsx, .csv">
+                </div>
+                <a href="#" class="btn-link" style="font-size: 13px; text-decoration: none;">Unduh Template Format Excel</a>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                <button type="button" class="btn btn-primary" id="btnConfirmImportCPL"><i data-lucide="upload"></i> Import Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App JS -->
+    <script src="../js/components.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const fixIconColors = () => {
+                document.querySelectorAll('.text-danger svg, .text-danger i').forEach(el => {
+                    el.style.color = 'var(--danger)';
+                });
+            };
+            setTimeout(fixIconColors, 50);
+
+            const tableBody = document.querySelector('.table tbody');
+            let currentRowToEdit = null;
+            let currentRowToDelete = null;
+
+            // 1. FUNGSI EKSPOR KE EXCEL (CSV)
+            const btnExport = document.getElementById('btnExportExcel');
+            if (btnExport) {
+                btnExport.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    const table = document.querySelector('.table');
+                    if (!table) return;
+
+                    let csvContent = "data:text/csv;charset=utf-8,";
+                    const rows = table.querySelectorAll('tr');
+                    
+                    rows.forEach(row => {
+                        const rowData = [];
+                        if (row.classList.contains('table-group-header')) {
+                            // Hanya ambil teks dari header grup
+                            const headerText = row.querySelector('td').innerText.trim();
+                            rowData.push(`"${headerText}"`);
+                        } else {
+                            // Ambil data dari kolom yang relevan (No, Kode, Deskripsi)
+                            const cols = row.querySelectorAll('td');
+                            if (cols.length > 2) { // Pastikan ini baris data valid
+                                rowData.push(`"${cols[0].innerText.trim()}"`);
+                                rowData.push(`"${cols[1].innerText.trim()}"`);
+                                let desc = cols[2].innerText.replace(/(\r\n|\n|\r)/gm, " ").trim();
+                                desc = desc.replace(/"/g, '""'); // Escape double quotes
+                                rowData.push(`"${desc}"`);
+                            }
+                        }
+                        csvContent += rowData.join(",") + "\r\n";
+                    });
+
+                    const encodedUri = encodeURI(csvContent);
+                    const link = document.createElement("a");
+                    link.setAttribute("href", encodedUri);
+                    link.setAttribute("download", "Data_CPL_SNDIKTI.csv");
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                });
+            }
+
+            // 2. FUNGSI IMPORT
+            document.getElementById('btnImportExcel').addEventListener('click', () => document.getElementById('modalImportCPL').classList.add('show'));
+            document.getElementById('btnConfirmImportCPL').addEventListener('click', () => alert('Fungsi import akan diimplementasikan.'));
+
+            // 3. FUNGSI TAMBAH DATA (CREATE)
+            document.getElementById('btnOpenAddCPL').addEventListener('click', () => {
+                document.getElementById('inputAddKodeCPL').value = '';
+                document.getElementById('inputAddDescCPL').value = '';
+                document.getElementById('modalAddCPL').classList.add('show');
+            });
+
+            document.getElementById('btnSaveAddCPL').addEventListener('click', () => {
+                const kode = document.getElementById('inputAddKodeCPL').value.trim();
+                const desc = document.getElementById('inputAddDescCPL').value.trim();
+                const kategori = document.getElementById('inputAddKategoriCPL').value;
+                
+                if(!kode || !desc) {
+                    alert('Mohon isi Kode CPL dan Deskripsi!');
+                    return;
+                }
+
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>Baru</td>
+                    <td><strong>${kode}</strong></td>
+                    <td>${desc}</td>
+                    <td>
+                        <button type="button" class="icon-btn" data-modal-target="modalEditCPL"><i data-lucide="edit"></i></button>
+                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteCPL"><i data-lucide="trash-2"></i></button>
+                    </td>
+                `;
+
+                // Cari grup header yang sesuai untuk menyisipkan baris baru
+                let targetGroupHeader = null;
+                const groupHeaders = tableBody.querySelectorAll('.table-group-header');
+                groupHeaders.forEach(header => {
+                    const headerText = header.querySelector('td').innerText.trim();
+                    if (headerText.includes(`(${kategori})`)) {
+                        targetGroupHeader = header;
+                    }
+                });
+
+                if (targetGroupHeader) {
+                    // Cari baris terakhir dalam grup tersebut
+                    let lastRowInGroup = targetGroupHeader;
+                    while (lastRowInGroup.nextElementSibling && !lastRowInGroup.nextElementSibling.classList.contains('table-group-header')) {
+                        lastRowInGroup = lastRowInGroup.nextElementSibling;
+                    }
+                    // Sisipkan baris baru setelah baris terakhir di grup
+                    lastRowInGroup.parentNode.insertBefore(newRow, lastRowInGroup.nextSibling);
+                } else {
+                    // Jika grup tidak ditemukan, tambahkan saja di akhir
+                    tableBody.appendChild(newRow);
+                }
+                
+                if(typeof lucide !== 'undefined') lucide.createIcons();
+                fixIconColors();
+                renumberRows();
+                
+                document.getElementById('modalAddCPL').classList.remove('show');
+                alert('Data CPL SN-DIKTI berhasil ditambahkan!');
+            });
+
+            // 4. FUNGSI EDIT & HAPUS (Event Delegation)
+            tableBody.addEventListener('click', (e) => {
+                const btnEdit = e.target.closest('[data-modal-target="modalEditCPL"]');
+                const btnDelete = e.target.closest('[data-modal-target="modalDeleteCPL"]');
+                
+                if(btnEdit) {
+                    e.preventDefault();
+                    currentRowToEdit = btnEdit.closest('tr');
+                    
+                    const kodeElem = currentRowToEdit.querySelector('td:nth-child(2)');
+                    const descElem = currentRowToEdit.querySelector('td:nth-child(3)');
+                    
+                    document.getElementById('inputEditKodeCPL').value = kodeElem ? kodeElem.innerText.trim() : '';
+                    document.getElementById('inputEditDescCPL').value = descElem ? descElem.innerText.trim() : '';
+
+                    document.getElementById('modalEditCPL').classList.add('show');
+                }
+                
+                if(btnDelete) {
+                    e.preventDefault();
+                    currentRowToDelete = btnDelete.closest('tr');
+                    
+                    const kodeElem = currentRowToDelete.querySelector('td:nth-child(2)');
+                    document.getElementById('deleteTextCPL').innerText = kodeElem ? kodeElem.innerText.trim() : 'data ini';
+
+                    document.getElementById('modalDeleteCPL').classList.add('show');
+                }
+            });
+
+            // Aksi Simpan Perubahan (Modal Edit)
+            document.getElementById('btnSaveEditCPL').addEventListener('click', (e) => {
+                e.preventDefault();
+                if(currentRowToEdit) {
+                    const newDesc = document.getElementById('inputEditDescCPL').value.trim();
+                    
+                    if(!newDesc) {
+                        alert('Deskripsi tidak boleh kosong!');
+                        return;
+                    }
+
+                    currentRowToEdit.querySelector('td:nth-child(3)').innerText = newDesc;
+                    
+                    document.getElementById('modalEditCPL').classList.remove('show');
+                    currentRowToEdit = null;
+                }
+            });
+
+            // Aksi Konfirmasi Hapus (Modal Hapus)
+            document.getElementById('btnConfirmDeleteCPL').addEventListener('click', (e) => {
+                e.preventDefault();
+                if(currentRowToDelete) {
+                    currentRowToDelete.remove();
+                    renumberRows();
+                    
+                    document.getElementById('modalDeleteCPL').classList.remove('show');
+                    currentRowToDelete = null;
+                }
+            });
+
+            // Fungsi untuk menomori ulang baris dalam setiap grup
+            function renumberRows() {
+                let currentGroupCounter = 1;
+                const rows = tableBody.querySelectorAll('tr');
+                rows.forEach((row) => {
+                    if (row.classList.contains('table-group-header')) {
+                        currentGroupCounter = 1; // Reset nomor untuk grup baru
+                    } else {
+                        const firstTd = row.querySelector('td:first-child');
+                        if(firstTd) firstTd.innerText = currentGroupCounter++;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

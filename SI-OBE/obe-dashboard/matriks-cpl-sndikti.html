@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriks CPL SN-DIKTI ↔ CPL Prodi - SIMPK OBE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <app-sidebar></app-sidebar>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <app-navbar></app-navbar>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1>Matriks CPL SN-DIKTI ↔ CPL Prodi</h1>
+                        <p>Pemetaan (Mapping) standar antara Capaian Pembelajaran SN-DIKTI terhadap CPL Program Studi.</p>
+                    </div>
+                    <div class="quick-actions">
+                        <button type="button" class="btn btn-outline" id="btnExportExcel"><i data-lucide="download"></i> Export Excel</button>
+                        <button type="button" class="btn btn-primary" id="btnSaveMatriks"><i data-lucide="save"></i> Simpan Matriks</button>
+                    </div>
+                </div>
+
+                <!-- MATRIX DATA -->
+                <div class="card" style="padding: 0; overflow: visible;">
+                    <div class="table-responsive" style="max-height: 70vh;">
+                        <table class="matrix-table">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 250px;">No. & CPL SN-DIKTI</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="Mampu memahami, menganalisis, dan menilai konsep dasar dan peran sistem informasi dalam mengelola data dan memberikan rekomendasi pengambilan keputusan pada proses dan sistem organisasi.">CPL01</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="Mampu merancang dan menggunakan database, serta mengolah dan menganalisa data dengan alat dan teknik pengolahan data">CPL02</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="Mampu memahami dan menggunakan berbagai metodologi pengembangan sistem beserta alat pemodelan sistem dan menganalisa kebutuhan pengguna dalam membangun sistem informasi untuk mencapai tujuan organisasi">CPL03</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="Mampu membuat perencanaan infrastruktur TI, arsitektur jaringan, layanan fisik dan cloud, menganalisa konsep identifikasi, otentikasi, otorisasi akses dalam konteks melindungi orang dan perangkat">CPL04</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="Mampu memahami dan menerapkan kode etik dalam penggunaan informasi dan data pada perancangan, implementasi, dan penggunaan suatu sistem">CPL05</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="Memiliki kemampuan merencanakan, menerapkan, memelihara dan meningkatkan sistem informasi organisasi untuk mencapai tujuan dan sasaran organisasi yang strategis baik jangka pendek maupun jangka panjang.">CPL06</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="Mampu memahami, mengidentifikasi dan menerapkan konsep, teknik dan metodologi manajemen proyek sistem informasi.">CPL07</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="Mampu memahami dan menerapkan konsep, metode, teknik, dan tahapan data mining serta visualisasi data dalam pengolahan data, pengorganisasian data, dan penyajian informasi yang efektif, efisien, dan estetik">CPL08</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="Mampu memahami dan menerapkan model sistem, metode dan berbagai teknik peningkatan bisnis proses, peluang inovasi digital dalam pengelolaan bisnis bidang kesehatan yang memanfaatkan teknologi">CPL09</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="Mampu menunjukkan sikap profesionalitas, integritas, dan berjati diri islami yang dilengkapi dengan kemampuan komunikasi, kepemimpinan, bekerja sama dan bertanggung jawab atas pekerjaan di bidang keahliannya, bermasyarakat, berbangsa, dan bernegara sebagai warga negara yang bangga dan cinta tanah air berlandaskan nilai ahlus sunah waljamahah">CPL10</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="Mampu menunjukkan sikap taat hukum, disiplin, dan menghargai keanekaragaman melalui internalisasi nilai, norma, etika akademik, semangat kemandirian, kejuangan, dan kewirausahaan">CPL11</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="Mampu menunjukkan kinerja mandiri, bermutu, terukur, berfikir logis, kritis, sistematis, dan inovatif, komunikatif dalam mengembangkan ilmu pengetahuan yang memperhatikan nilai humaniora sesuai bidang keahliannya">CPL12</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="Mampu mengkaji implikasi pengembangan ilmu pengetahuan dengan menerapkan keahliannya dalam rangka menghasilkan solusi, menyusun deskripsi saintifik hasil kajian dalam bentuk laporan ilmiah yang sahih dan original dan memelihara serta mengembangan jaringan kerja dengan pembimbing, kolega, sejawat baik di dalam maupun di luar lembaga">CPL13</th>
+                                    <th class="tooltip tooltip-bottom" data-tooltip="Mampu melakukan evaluasi diri dan supervisi terhadap penyelesaian pekerjaan sebagai wujud tanggung jawab atas pencapaian hasil kelompok kerja">CPL14</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- A. SIKAP -->
+                                <tr class="table-group-header">
+                                    <td colspan="15" style="text-align: left; position: static;">SIKAP (S)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">1</span> <strong class="tooltip" data-tooltip="Bertakwa kepada Tuhan Yang Maha Esa dan mampu menunjukkan sikap religius.">CPL-S01</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">2</span> <strong class="tooltip" data-tooltip="Menjunjung tinggi nilai kemanusiaan dalam menjalankan tugas berdasarkan agama, moral dan etika.">CPL-S02</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">3</span> <strong class="tooltip" data-tooltip="Berkontribusi dalam peningkatan mutu kehidupan bermasyarakat, berbangsa, dan bernegara berdasarkan Pancasila.">CPL-S03</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">4</span> <strong class="tooltip" data-tooltip="Berperan sebagai warga negara yang bangga dan cinta tanah air, memiliki nasionalisme serta rasa tanggungjawab pada negara dan bangsa.">CPL-S04</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">5</span> <strong class="tooltip" data-tooltip="Menghargai keanekaragaman budaya, pandangan, agama, dan kepercayaan, serta pendapat atau temuan orisinal orang lain.">CPL-S05</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">6</span> <strong class="tooltip" data-tooltip="Bekerja sama dan memiliki kepekaan sosial serta kepedulian terhadap masyarakat dan lingkungan.">CPL-S06</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">7</span> <strong class="tooltip" data-tooltip="Taat hukum dan disiplin dalam kehidupan bermasyarakat dan bernegara.">CPL-S07</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">8</span> <strong class="tooltip" data-tooltip="Menginternalisasi nilai, norma, dan etika akademik.">CPL-S08</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">9</span> <strong class="tooltip" data-tooltip="Menunjukkan sikap bertanggungjawab atas pekerjaan di bidang keahliannya secara mandiri.">CPL-S09</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">10</span> <strong class="tooltip" data-tooltip="Menginternalisasi semangat kemandirian, kejuangan, dan kewirausahaan.">CPL-S10</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">11</span> <strong class="tooltip" data-tooltip="Menginternalisasi nilai-nilai ahlussunah waljamaah (Aswaja).">CPL-S11</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+
+                                <!-- B. KETERAMPILAN UMUM -->
+                                <tr class="table-group-header">
+                                    <td colspan="15" style="text-align: left; position: static;">KETERAMPILAN UMUM (KU)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">12</span> <strong class="tooltip" data-tooltip="Mampu menerapkan pemikiran logis, kritis, sistematis, dan inovatif dalam konteks pengembangan atau implementasi ilmu pengetahuan dan teknologi yang memperhatikan dan menerapkan nilai humaniora yang sesuai dengan bidang keahliannya.">CPL-KU01</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">13</span> <strong class="tooltip" data-tooltip="Mampu menunjukkan kinerja mandiri, bermutu, dan terukur.">CPL-KU02</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">14</span> <strong class="tooltip" data-tooltip="Mampu mengkaji implikasi pengembangan atau implementasi ilmu pengetahuan teknologi yang memperhatikan dan menerapkan nilai humaniora sesuai dengan keahliannya berdasarkan kaidah, tata cara dan etika ilmiah dalam rangka menghasilkan solusi, gagasan, desain atau kritik seni, menyusun deskripsi saintifik hasil kajiannya dalam bentuk skripsi atau laporan tugas akhir, dan mengunggahnya dalam laman perguruan tinggi.">CPL-KU03</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">15</span> <strong class="tooltip" data-tooltip="Menyusun deskripsi saintifik hasil kajian tersebut di atas dalam bentuk skripsi atau laporan tugas akhir, dan mengunggahnya dalam laman perguruan tinggi.">CPL-KU04</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">16</span> <strong class="tooltip" data-tooltip="Mampu mengambil keputusan secara tepat dalam konteks penyelesaian masalah di bidang keahliannya, berdasarkan hasil analisis informasi dan data.">CPL-KU05</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">17</span> <strong class="tooltip" data-tooltip="Mampu memelihara dan mengembangkan jaringan kerja dengan pembimbing, kolega, sejawat baik di dalam maupun di luar lembaganya.">CPL-KU06</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">18</span> <strong class="tooltip" data-tooltip="Mampu bertanggungjawab atas pencapaian hasil kerja kelompok dan melakukan supervisi dan evaluasi terhadap penyelesaian pekerjaan yang ditugaskan kepada pekerja yang berada di bawah tanggungjawabnya.">CPL-KU07</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">19</span> <strong class="tooltip" data-tooltip="Mampu melakukan proses evaluasi diri terhadap kelompok kerja yang berada dibawah tanggung jawabnya, dan mampu mengelola pembelajaran secara mandiri.">CPL-KU08</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">20</span> <strong class="tooltip" data-tooltip="Mampu mendokumentasikan, menyimpan, mengamankan, dan menemukan kembali data untuk menjamin kesahihan dan mencegah plagiasi.">CPL-KU09</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">21</span> <strong class="tooltip" data-tooltip="Berkomunikasi secara efektif dalam berbagai konteks profesional.">CPL-KU10</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+
+                                <!-- C. KETERAMPILAN KHUSUS -->
+                                <tr class="table-group-header">
+                                    <td colspan="15" style="text-align: left; position: static;">KETERAMPILAN KHUSUS (KK)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">22</span> <strong class="tooltip" data-tooltip="Mampu membangun, mengelola, menggunakan dan mengamankan database dengan alat dan teknik dalam sistem basis data yang akan menghasilkan model relasional.">CPL-KK01</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">23</span> <strong class="tooltip" data-tooltip="Mampu membuat perencanaan infrastruktur TI, arsitektur jaringan, layanan fisik dan cloud, menganalisa konsep identifikasi, otentikasi, otorisasi akses dalam konteks melindungi orang dan perangkat.">CPL-KK02</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">24</span> <strong class="tooltip" data-tooltip="Mampu menerapkan metodologi pengembangan sistem informasi beserta alat pemodelannya meliputi pengembangan sistem berorientasi objek, system development life cycle (SDLC).">CPL-KK03</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">25</span> <strong class="tooltip" data-tooltip="Mampu menerapkan dasar logika, prinsip matematika, ekspresi, aspek modular, linearitas dan non-linearitas struktur data pada pemrograman perangkat lunak.">CPL-KK04</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">26</span> <strong class="tooltip" data-tooltip="Mampu memahami, menerapkan kode etik dalam penggunaan informasi dan data pada perancangan, implementasi, dan penggunaan suatu sistem.">CPL-KK05</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">27</span> <strong class="tooltip" data-tooltip="Memiliki kemampuan merencanakan, menerapkan, memelihara dan meningkatkan sistem informasi organisasi untuk mencapai tujuan dan sasaran organisasi yang strategis baik jangka pendek maupun jangka panjang.">CPL-KK06</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">28</span> <strong class="tooltip" data-tooltip="Memiliki kemampuan untuk memantau, mengevaluasi dan mengendalikan sumberdaya sistem informasi untuk memastikan keselarasan, pencapaian dan sasaran strategis organisasi.">CPL-KK07</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">29</span> <strong class="tooltip" data-tooltip="Mampu membangun perangkat lunak dalam sebuah proyek sistem informasi.">CPL-KK08</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">30</span> <strong class="tooltip" data-tooltip="Mampu menerapkan paradigma pemrograman berorientasi objek secara fundamental berdasarkan object, kelas, pewarisan, enkapsulasi, abstraksi dan polimorfisme.">CPL-KK09</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">31</span> <strong class="tooltip" data-tooltip="Mampu menerapkan fungsi dan bahasa pemrograman serta memperhatikan aspek keamanan pada aplikasi berbasis web di sisi client dan server.">CPL-KK10</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">32</span> <strong class="tooltip" data-tooltip="Mampu menerapkan fungsi dan bahasa pemrograman pada aplikasi berbasis perangkat bergerak.">CPL-KK11</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">33</span> <strong class="tooltip" data-tooltip="Mampu menerapkan konsep, metode dan teknik dalam merancang UI/UX.">CPL-KK12</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">34</span> <strong class="tooltip" data-tooltip="Memiliki kemampuan pengolahan data yaitu pemfilteran, agregasi dan pengorganisasian serta menyajikan informasi yang efektif, efisien, estetik dalam analisis dan visualisasi data.">CPL-KK13</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">35</span> <strong class="tooltip" data-tooltip="Memiliki kemampuan dalam mengidentifikasi, menilai, menganalisis dan memberikan rekomendasi terkait manajemen risiko teknologi informasi dalam organisasi.">CPL-KK14</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">36</span> <strong class="tooltip" data-tooltip="Memiliki kemampuan dalam pengelolaan bisnis dengan memanfaatkan teknologi informasi.">CPL-KK15</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">37</span> <strong class="tooltip" data-tooltip="Memiliki kemampuan dalam melakukan fungsi klasifikasi, klasterisasi, regresi, deteksi anomali, pembelajaran atura asosiasi, perangkuman, baik secara deskriptif maupun prediktif di dalam memahami masalah data secara tepat.">CPL-KK16</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+
+                                <!-- D. PENGETAHUAN -->
+                                <tr class="table-group-header">
+                                    <td colspan="15" style="text-align: left; position: static;">PENGETAHUAN (P)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">38</span> <strong class="tooltip" data-tooltip="Mampu memahami, menganalisis, dan menilai konsep dasar dan peran sistem informasi dalam mengelola data dan memberikan rekomendasi pengambilan keputusan pada proses dan sistem organisasi.">CPL-P01</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">39</span> <strong class="tooltip" data-tooltip="Mampu memahami dan menjelaskan konsep basis data, struktur data dan visualisasi data secara menyeluruh.">CPL-P02</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">40</span> <strong class="tooltip" data-tooltip="Mampu memahami dan menjelaskan konsep infrastruktur TI, arsitektur jaringan, layanan fisik dan cloud untuk menganalisa konsep identifikasi, otentikasi, otorisasi akses dalam konteks melindungi orang dan perangkat.">CPL-P03</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">41</span> <strong class="tooltip" data-tooltip="Mampu memahami dan menjelaskan metodologi pengembangan sistem informasi mulai dari pengembangan sistem berorientasi objek, software development life cycle (SDLC), dan pengembangan agile.">CPL-P04</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">42</span> <strong class="tooltip" data-tooltip="Mampu memahami dan menjelaskan dasar logika, prinsip matematika, ekspresi, aspek modular, linearitas dan non-linearitas struktur data pada perangkat lunak.">CPL-P05</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">43</span> <strong class="tooltip" data-tooltip="Mampu memahami dan mengkaji dasar hukum kode etik dalam penggunaan informasi dan data pada perancangan, implementasi, dan penggunaan suatu sistem.">CPL-P06</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">44</span> <strong class="tooltip" data-tooltip="Mampu memahami dan menjelaskan konsep perencanaan strategis, resiko organisasi, serta kerangka kerja tata kelola sistem informasi.">CPL-P07</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">45</span> <strong class="tooltip" data-tooltip="Mampu memahami konsep, teknik pada manajemen proyek untuk memenuhi business requirement berdasarkan kriteria pengambilan keputusan.">CPL-P08</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">46</span> <strong class="tooltip" data-tooltip="Mampu memahami, mengidentifikasi, merekomendasikan kebutuhan bisnis terhadap dampak penggunaan teknologi di dalam masyarakat dan bisnis.">CPL-P09</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">47</span> <strong class="tooltip" data-tooltip="Mampu memahami permasalahan bisnis berdasarkan analisis data di dalam organisasi sebagai pendukung pengambilan keputusan.">CPL-P10</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">48</span> <strong class="tooltip" data-tooltip="Mampu memahami konsep, metode, teknik dan tahapan data mining serta visualisasi data sebagai pengetahuan yang berkaitan dengan teknologi informasi.">CPL-P11</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">49</span> <strong class="tooltip" data-tooltip="Mampu memahami fungsi dan bahasa pemrograman serta memperhatikan aspek keamanan pada aplikasi berbasis web di sisi client dan server.">CPL-P12</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">50</span> <strong class="tooltip" data-tooltip="Mampu memahami fungsi dan bahasa pemrograman pada aplikasi berbasis perangkat bergerak.">CPL-P13</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">51</span> <strong class="tooltip" data-tooltip="Mampu memahami konsep, metode dan teknik dalam merancang UI/UX.">CPL-P14</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">52</span> <strong class="tooltip" data-tooltip="Mampu memahami dan melihat peluang inovasi digital untuk mengembangkan model bisnis digital yang baru.">CPL-P15</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">53</span> <strong class="tooltip" data-tooltip="Mampu memahami model sistem, metode dan berbagai teknik peningkatan bisnis proses yang mendatangkan suatu nilai untuk organisasi.">CPL-P16</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="text-muted" style="margin-right: 8px;">54</span> <strong class="tooltip" data-tooltip="Memiliki pemahaman mengenai dasar-dasar bisnis dan pengetahuan pendukung lainnya yang berkaitan dengan teknologi informasi.">CPL-P17</strong></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox" checked></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                    <td><input type="checkbox" class="custom-checkbox"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- App JS -->
+    <script src="../js/components.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // 1. Logika Export Matriks ke Excel (CSV)
+            const btnExport = document.getElementById('btnExportExcel');
+            if (btnExport) {
+                btnExport.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const table = document.querySelector('.matrix-table');
+                    if (!table) return;
+
+                    let csvContent = "data:text/csv;charset=utf-8,";
+                    const rows = table.querySelectorAll('tr');
+                    
+                    rows.forEach(row => {
+                        const cols = row.querySelectorAll('th, td');
+                        const rowData = [];
+                        cols.forEach(col => {
+                            let text = "";
+                            const checkbox = col.querySelector('input[type="checkbox"]');
+                            // Jika kolom berupa checkbox, ganti isinya jadi 'V' jika dicentang
+                            if (checkbox) {
+                                text = checkbox.checked ? "V" : "";
+                            } else {
+                                text = col.innerText.replace(/(\r\n|\n|\r)/gm, " ").trim();
+                            }
+                            text = text.replace(/"/g, '""'); // Escape kutip
+                            rowData.push(`"${text}"`);
+                        });
+                        csvContent += rowData.join(",") + "\r\n";
+                    });
+
+                    const encodedUri = encodeURI(csvContent);
+                    const link = document.createElement("a");
+                    link.setAttribute("href", encodedUri);
+                    link.setAttribute("download", "Matriks_CPL_SNDIKTI.csv");
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                });
+            }
+
+            // 2. Logika Simpan Matriks (Efek Loading)
+            const btnSave = document.getElementById('btnSaveMatriks');
+            if (btnSave) {
+                btnSave.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const originalContent = btnSave.innerHTML;
+                    
+                    btnSave.innerHTML = '<i data-lucide="loader-2" class="animate-spin"></i> Menyimpan...';
+                    btnSave.disabled = true;
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                    
+                    setTimeout(() => {
+                        alert('Data Matriks Pemetaan CPL SN-DIKTI ↔ CPL Prodi berhasil disimpan!');
+                        btnSave.innerHTML = originalContent;
+                        btnSave.disabled = false;
+                        if (typeof lucide !== 'undefined') lucide.createIcons();
+                    }, 1200); // Simulasi delay jaringan 1.2 detik
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organisasi Mata Kuliah - SIMPK OBE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .org-table { width: 100%; border-collapse: collapse; }
+        .org-table th, .org-table td { padding: 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: center; vertical-align: middle; }
+        .org-table th { background: var(--bg-main); font-weight: 600; position: sticky; top: 0; z-index: 10; border-top: 1px solid var(--border); }
+        .org-table td:nth-child(1), .org-table th:nth-child(1) { position: sticky; left: 0; background: var(--bg-main); font-weight: 600; border-right: 2px solid var(--border); }
+        
+        /* Style khusus untuk tag MK agar rapi ke samping */
+        .cell-mk { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
+        .mk-tag { padding: 4px 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; font-size: 11px; font-weight: 600; color: var(--text-main); cursor: help; display: inline-block; box-shadow: var(--shadow-sm); }
+        .mk-tag:hover { background: var(--primary-light); color: var(--primary); border-color: var(--primary-light); }
+        .mk-tag.pilihan { border-style: dashed; background: var(--bg-main); color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <app-sidebar></app-sidebar>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <app-navbar></app-navbar>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1>Organisasi Mata Kuliah</h1>
+                        <p>Struktur sebaran Kurikulum per semester (SKS, Jumlah MK, Kategori MK).</p>
+                    </div>
+                    <div class="quick-actions">
+                        <button type="button" class="btn btn-outline" id="btnExportExcel"><i data-lucide="download"></i> Export Excel</button>
+                    </div>
+                </div>
+
+                <!-- TABEL ORGANISASI MK -->
+                <div class="card" style="padding: 0; overflow: hidden;">
+                    <div class="table-responsive" style="max-height: 70vh;">
+                        <table class="org-table">
+                            <thead>
+                                <tr>
+                                    <th width="8%">Smt</th>
+                                    <th width="8%">SKS</th>
+                                    <th width="8%">Jml MK</th>
+                                    <th width="35%">MK Wajib</th>
+                                    <th width="15%">MK Pilihan</th>
+                                    <th width="13%">MKWK</th>
+                                    <th width="13%">MKDU</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- SEMESTER I -->
+                                <tr>
+                                    <td>I</td><td>18</td><td>7</td>
+                                    <td><div class="cell-mk">
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="PENGANTAR SISTEM INFORMASI">MK04</span>
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="ALGORITMA DAN PEMROGRAMAN">MK05</span>
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="LITERASI TIK">MK06</span>
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="MATEMATIKA DISKRIT">MK07</span>
+                                    </div></td>
+                                    <td></td>
+                                    <td><div class="cell-mk">
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="AGAMA">MK01</span>
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="PANCASILA">MK02</span>
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="BAHASA INDONESIA">MK03</span>
+                                    </div></td>
+                                    <td></td>
+                                </tr>
+                                <!-- SEMESTER II -->
+                                <tr>
+                                    <td>II</td><td>18</td><td>8</td>
+                                    <td><div class="cell-mk">
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="STRUKTUR DATA">MK12</span>
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="SISTEM OPERASI">MK13</span>
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="PENGANTAR MANAJEMEN">MK14</span>
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN PROSES BISNIS">MK15</span>
+                                    </div></td>
+                                    <td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KEWARGANEGARAAN">MK09</span></div></td>
+                                    <td><div class="cell-mk">
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="ASWAJA">MK08</span>
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="LOGIKA DAN METODE BERFIKIR KRITIS">MK10</span>
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN DATA">MK11</span>
+                                    </div></td>
+                                </tr>
+                                <!-- SEMESTER III -->
+                                <tr>
+                                    <td>III</td><td>19</td><td>6</td>
+                                    <td><div class="cell-mk">
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="PENGANTAR AKUNTANSI">MK17</span>
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="PEMROGRAMAN BERORIENTASI OBJEK">MK18</span>
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="ANALISIS DAN PERANCANGAN SISTEM INFORMASI">MK19</span>
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="DESAIN UI/UX">MK20</span>
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="SISTEM DAN MANAJEMEN BASIS DATA">MK21</span>
+                                    </div></td>
+                                    <td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KEWIRAUSAHAAN">MK16</span></div></td>
+                                </tr>
+                                <!-- SEMESTER IV -->
+                                <tr>
+                                    <td>IV</td><td>20</td><td>7</td>
+                                    <td><div class="cell-mk">
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="PEMROGRAMAN WEB">MK22</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN PROYEK SISTEM INFORMASI">MK23</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="DATA SCIENCE">MK24</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="SISTEM ENTERPRISE">MK25</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="RINTISAN BISNIS DIGITAL">MK26</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="DESAIN DAN MANAJEMEN JARINGAN KOMPUTER">MK27</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="RISET OPERASI">MK28</span>
+                                    </div></td>
+                                    <td></td><td></td><td></td>
+                                </tr>
+                                <!-- SEMESTER V -->
+                                <tr>
+                                    <td>V</td><td>22</td><td>7</td>
+                                    <td><div class="cell-mk">
+                                        <span class="mk-tag tooltip tooltip-bottom" data-tooltip="PENGUJIAN PERANGKAT LUNAK">MK29</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN INVESTASI TI">MK30</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="PROTEKSI ASET INFORMASI">MK31</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="DATA WAREHOUSE DAN DATA MINING">MK32</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="TATA KELOLA TI">MK33</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="CAPSTONE PROJECT">MK34</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="STATISTIK">MK35</span>
+                                    </div></td>
+                                    <td></td><td></td><td></td>
+                                </tr>
+                                <!-- SEMESTER VI -->
+                                <tr>
+                                    <td>VI</td><td>16</td><td>6</td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PERENCANAAN STRATEGIS SI/TI">MK37</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN LAYANAN TI">MK38</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="ETIKA PROFESI">MK39</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag pilihan tooltip tooltip-bottom" data-tooltip="Mata Kuliah Pilihan">MK-Pil</span> <span class="mk-tag pilihan tooltip tooltip-bottom" data-tooltip="Mata Kuliah Pilihan">MK-Pil</span></div></td>
+                                    <td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="BAHASA INGGRIS">MK36</span></div></td>
+                                </tr>
+                                <!-- SEMESTER VII -->
+                                <tr>
+                                    <td>VII</td><td>15</td><td>5</td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MAGANG">MK40</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="METODOLOGI PENELITIAN">MK41</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="KETERAMPILAN INTERPERSONAL">MK42</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH KERJA NYATA">MK43</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag pilihan tooltip tooltip-bottom" data-tooltip="Mata Kuliah Pilihan">MK-Pil</span></div></td>
+                                    <td></td><td></td>
+                                </tr>
+                                <!-- SEMESTER VIII -->
+                                <tr>
+                                    <td>VIII</td><td>17</td><td>5</td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TUGAS AKHIR">MK44</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="TEKNOLOGI DAN MASYARAKAT">MK45</span> <span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH LAPANGAN">MK46</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag pilihan tooltip tooltip-bottom" data-tooltip="Mata Kuliah Pilihan">MK-Pil</span> <span class="mk-tag pilihan tooltip tooltip-bottom" data-tooltip="Mata Kuliah Pilihan">MK-Pil</span></div></td>
+                                    <td></td><td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- App JS -->
+    <script src="../js/components.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const btnExport = document.getElementById('btnExportExcel');
+            if (btnExport) {
+                btnExport.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const table = document.querySelector('.org-table');
+                    if (!table) return;
+
+                    let csvContent = "data:text/csv;charset=utf-8,";
+                    const rows = table.querySelectorAll('tr');
+                    
+                    rows.forEach(row => {
+                        const cols = row.querySelectorAll('th, td');
+                        const rowData = [];
+                        cols.forEach(col => {
+                            let text = "";
+                            const tags = col.querySelectorAll('.mk-tag');
+                            if (tags.length > 0) {
+                                let tagTexts = [];
+                                tags.forEach(tag => {
+                                    let tagTooltip = tag.getAttribute('data-tooltip') || '';
+                                    let tagCode = tag.innerText.trim();
+                                    tagTexts.push(tagTooltip ? `${tagCode} - ${tagTooltip}` : tagCode);
+                                });
+                                text = tagTexts.join(" | ");
+                            } else {
+                                text = col.innerText.replace(/(\r\n|\n|\r)/gm, " ").trim();
+                            }
+                            text = text.replace(/"/g, '""'); 
+                            rowData.push(`"${text}"`);
+                        });
+                        csvContent += rowData.join(",") + "\r\n";
+                    });
+
+                    const encodedUri = encodeURI(csvContent);
+                    const link = document.createElement("a");
+                    link.setAttribute("href", encodedUri);
+                    const titleText = document.title.split('-')[0].trim();
+                    const fileName = titleText.replace(/[^a-zA-Z0-9]/g, '_').replace(/_+/g, '_').replace(/_$/, '') + ".csv";
+                    link.setAttribute("download", fileName);
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

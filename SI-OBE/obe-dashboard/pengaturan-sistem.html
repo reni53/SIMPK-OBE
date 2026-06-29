@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan Sistem - SIMPK OBE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <app-sidebar></app-sidebar>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <app-navbar></app-navbar>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1>Pengaturan Sistem</h1>
+                        <p>Konfigurasi parameter utama aplikasi, periode akademik berjalan, dan identitas prodi.</p>
+                    </div>
+                    <div class="quick-actions">
+                        <button type="button" class="btn btn-outline" onclick="window.location.reload()"><i data-lucide="rotate-ccw"></i> Batal</button>
+                        <button type="button" class="btn btn-primary" id="btnSaveSettings"><i data-lucide="save"></i> Simpan Pengaturan</button>
+                    </div>
+                </div>
+
+                <div class="grid-12">
+                    <!-- BAGIAN KIRI (Form Utama) -->
+                    <div class="col-span-7" style="display: flex; flex-direction: column; gap: var(--space-4);">
+                        
+                        <!-- CARD 1: Periode Akademik Aktif -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Periode Akademik Aktif</h3>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-muted mb-4" style="font-size: 13px;">Pengaturan ini akan mempengaruhi data default yang muncul pada halaman pengukuran nilai dan RPS.</p>
+                                <form>
+                                    <div class="grid-12" style="display: flex; gap: var(--space-3);">
+                                        <div class="form-group mb-0" style="flex: 1;">
+                                            <label class="form-label">Tahun Akademik Berjalan</label>
+                                            <select class="form-control">
+                                                <option>2022/2023</option>
+                                                <option selected>2023/2024</option>
+                                                <option>2024/2025</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group mb-0" style="flex: 1;">
+                                            <label class="form-label">Semester Aktif</label>
+                                            <select class="form-control">
+                                                <option>Ganjil</option>
+                                                <option selected>Genap</option>
+                                                <option>Antara (Pendek)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- CARD 2: Parameter CPL & Kurikulum -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Parameter Penilaian OBE</h3>
+                            </div>
+                            <div class="card-body">
+                                <form>
+                                    <div class="form-group">
+                                        <label class="form-label">Versi Kurikulum Aktif</label>
+                                        <select class="form-control">
+                                            <option>Kurikulum 2019</option>
+                                            <option selected>Kurikulum OBE 2024</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Batas Minimal Ketercapaian CPL (%)</label>
+                                        <input type="number" class="form-control" value="70" min="0" max="100">
+                                        <span class="text-muted" style="font-size: 11px; margin-top: 4px; display: block;">Jika nilai capaian mahasiswa di bawah batas ini, statusnya akan menjadi "Kritis".</span>
+                                    </div>
+                                    <div class="form-group mb-0">
+                                        <label class="form-label">Skala Nilai Konversi (Huruf)</label>
+                                        <div style="padding: 12px; background: var(--bg-main); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 13px;">
+                                            A (85-100), A- (80-84), B+ (75-79), B (70-74), B- (65-69), C+ (60-64), C (55-59), D (40-54), E (0-39)
+                                            <a href="#" style="color: var(--primary); text-decoration: none; margin-left: 8px; font-weight: 500;">Edit Skala</a>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- BAGIAN KANAN (Identitas & Logo) -->
+                    <div class="col-span-5" style="display: flex; flex-direction: column; gap: var(--space-4);">
+                        
+                        <!-- CARD 3: Identitas Prodi -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Identitas Program Studi</h3>
+                            </div>
+                            <div class="card-body">
+                                <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: var(--space-4);">
+                                    <div style="width: 80px; height: 80px; background: var(--bg-main); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; border: 1px dashed var(--border); margin-bottom: 12px;">
+                                        <i data-lucide="image" class="text-muted" style="width: 32px; height: 32px;"></i>
+                                    </div>
+                                    <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('logoUpload').click()">Upload Logo Kampus</button>
+                                    <input type="file" id="logoUpload" accept="image/*" style="display: none;">
+                                </div>
+                                
+                                <form>
+                                    <div class="form-group">
+                                        <label class="form-label">Nama Perguruan Tinggi</label>
+                                        <input type="text" class="form-control" value="Universitas Teknologi Nusantara">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Fakultas</label>
+                                        <input type="text" class="form-control" value="Fakultas Ilmu Komputer">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Program Studi</label>
+                                        <input type="text" class="form-control" value="Teknik Informatika (S1)">
+                                    </div>
+                                    <div class="form-group mb-0">
+                                        <label class="form-label">Ketua Program Studi (Kaprodi)</label>
+                                        <input type="text" class="form-control" value="Dr. Budi Santoso, M.Kom">
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- App JS -->
+    <script src="../js/components.js"></script>
+    <script src="../js/app.js"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const btnSave = document.getElementById('btnSaveSettings');
+            const logoUpload = document.getElementById('logoUpload');
+            
+            // Efek animasi simpan pengaturan
+            if (btnSave) {
+                btnSave.addEventListener('click', () => {
+                    const originalContent = btnSave.innerHTML;
+                    btnSave.innerHTML = '<i data-lucide="loader-2" class="animate-spin"></i> Menyimpan...';
+                    btnSave.disabled = true;
+                    lucide.createIcons();
+                    
+                    setTimeout(() => {
+                        btnSave.innerHTML = '<i data-lucide="check"></i> Pengaturan Tersimpan';
+                        lucide.createIcons();
+                        
+                        setTimeout(() => {
+                            btnSave.innerHTML = originalContent;
+                            btnSave.disabled = false;
+                            lucide.createIcons();
+                        }, 2000);
+                    }, 1200);
+                });
+            }
+            
+            // Efek trigger upload gambar
+            if (logoUpload) {
+                logoUpload.addEventListener('change', function() {
+                    if (this.files && this.files[0]) {
+                        alert('File logo "' + this.files[0].name + '" berhasil dipilih.');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

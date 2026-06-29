@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Susunan Mata Kuliah - SIMPK OBE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        /* Overrides agar tabel bisa scroll memanjang tanpa merusak layout */
+        .matrix-table th, .matrix-table td { min-width: 40px; text-align: center; vertical-align: middle; }
+        .matrix-table td:nth-child(1), .matrix-table th:nth-child(1) { position: static; min-width: 40px; border-right: 1px solid var(--border); }
+        .matrix-table td:nth-child(2), .matrix-table th:nth-child(2) { position: static; min-width: 90px; border-right: 1px solid var(--border); }
+        .matrix-table td:nth-child(3), .matrix-table th:nth-child(3) { position: static; min-width: 320px; text-align: left; border-right: 1px solid var(--border); }
+        .matrix-table td:nth-child(4), .matrix-table th:nth-child(4) { position: static; min-width: 60px; border-right: 2px solid var(--border); }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <app-sidebar></app-sidebar>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <app-navbar></app-navbar>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1>Susunan Mata Kuliah</h1>
+                        <p>Pemetaan daftar Mata Kuliah, beban SKS, serta sebarannya per semester di program studi.</p>
+                    </div>
+                    <div class="quick-actions">
+                        <button type="button" class="btn btn-outline" id="btnExportExcel"><i data-lucide="download"></i> Export Excel</button>
+                        <button type="button" class="btn btn-primary" id="btnOpenAddMK" data-modal-target="modalAddMK"><i data-lucide="plus"></i> Tambah MK</button>
+                    </div>
+                </div>
+
+                <!-- TABEL SUSUNAN MK -->
+                <div class="card" style="padding: 0; overflow: hidden;">
+                    <div class="table-responsive" style="max-height: 70vh;">
+                        <table class="matrix-table" style="width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Kode MK</th>
+                                    <th>Nama Mata Kuliah</th>
+                                    <th>SKS</th>
+                                    <th>1</th>
+                                    <th>2</th>
+                                    <th>3</th>
+                                    <th>4</th>
+                                    <th>5</th>
+                                    <th>6</th>
+                                    <th>7</th>
+                                    <th>8</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td><strong>MK01</strong></td><td style="white-space: nowrap;">AGAMA</td><td>3</td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>2</td><td><strong>MK02</strong></td><td style="white-space: nowrap;">PANCASILA</td><td>2</td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>3</td><td><strong>MK03</strong></td><td style="white-space: nowrap;">BAHASA INDONESIA</td><td>2</td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>4</td><td><strong>MK04</strong></td><td style="white-space: nowrap;">PENGANTAR SISTEM INFORMASI</td><td>3</td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>5</td><td><strong>MK05</strong></td><td style="white-space: nowrap;">ALGORITMA DAN PEMROGRAMAN</td><td>3</td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>6</td><td><strong>MK06</strong></td><td style="white-space: nowrap;">LITERASI TIK</td><td>2</td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>7</td><td><strong>MK07</strong></td><td style="white-space: nowrap;">MATEMATIKA DISKRIT</td><td>3</td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>8</td><td><strong>MK08</strong></td><td style="white-space: nowrap;">ASWAJA</td><td>2</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>9</td><td><strong>MK09</strong></td><td style="white-space: nowrap;">KEWARGANEGARAAN</td><td>2</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>10</td><td><strong>MK10</strong></td><td style="white-space: nowrap;">LOGIKA DAN METODE BERFIKIR KRITIS</td><td>2</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>11</td><td><strong>MK11</strong></td><td style="white-space: nowrap;">MANAJEMEN DATA</td><td>2</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>12</td><td><strong>MK12</strong></td><td style="white-space: nowrap;">STRUKTUR DATA</td><td>2</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>13</td><td><strong>MK13</strong></td><td style="white-space: nowrap;">SISTEM OPERASI</td><td>2</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>14</td><td><strong>MK14</strong></td><td style="white-space: nowrap;">PENGANTAR MANAJEMEN</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>15</td><td><strong>MK15</strong></td><td style="white-space: nowrap;">MANAJEMEN PROSES BISNIS</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>16</td><td><strong>MK16</strong></td><td style="white-space: nowrap;">KEWIRAUSAHAAN</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>17</td><td><strong>MK17</strong></td><td style="white-space: nowrap;">PENGANTAR AKUNTANSI</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>18</td><td><strong>MK18</strong></td><td style="white-space: nowrap;">PEMROGRAMAN BERORIENTASI OBJEK</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>19</td><td><strong>MK19</strong></td><td style="white-space: nowrap;">ANALISIS DAN PERANCANGAN SISTEM INFORMASI</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>20</td><td><strong>MK20</strong></td><td style="white-space: nowrap;">DESAIN UI/UX</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>21</td><td><strong>MK21</strong></td><td style="white-space: nowrap;">SISTEM DAN MANAJEMEN BASIS DATA</td><td>4</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>22</td><td><strong>MK22</strong></td><td style="white-space: nowrap;">PEMROGRAMAN WEB</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>23</td><td><strong>MK23</strong></td><td style="white-space: nowrap;">MANAJEMEN PROYEK SISTEM INFORMASI</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>24</td><td><strong>MK24</strong></td><td style="white-space: nowrap;">DATA SCIENCE</td><td>2</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>25</td><td><strong>MK25</strong></td><td style="white-space: nowrap;">SISTEM ENTERPRISE</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>26</td><td><strong>MK26</strong></td><td style="white-space: nowrap;">RINTISAN BISNIS DIGITAL</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>27</td><td><strong>MK27</strong></td><td style="white-space: nowrap;">DESAIN DAN MANAJEMEN JARINGAN KOMPUTER</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>28</td><td><strong>MK28</strong></td><td style="white-space: nowrap;">RISET OPERASI</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>29</td><td><strong>MK29</strong></td><td style="white-space: nowrap;">PENGUJIAN PERANGKAT LUNAK</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>30</td><td><strong>MK30</strong></td><td style="white-space: nowrap;">MANAJEMEN INVESTASI TI</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>31</td><td><strong>MK31</strong></td><td style="white-space: nowrap;">PROTEKSI ASET INFORMASI</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>32</td><td><strong>MK32</strong></td><td style="white-space: nowrap;">DATA WAREHOUSE DAN DATA MINING</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>33</td><td><strong>MK33</strong></td><td style="white-space: nowrap;">TATA KELOLA TI</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>34</td><td><strong>MK34</strong></td><td style="white-space: nowrap;">CAPSTONE PROJECT</td><td>4</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>35</td><td><strong>MK35</strong></td><td style="white-space: nowrap;">STATISTIK</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>36</td><td><strong>MK36</strong></td><td style="white-space: nowrap;">BAHASA INGGRIS</td><td>2</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>37</td><td><strong>MK37</strong></td><td style="white-space: nowrap;">PERENCANAAN STRATEGIS SI/TI</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>38</td><td><strong>MK38</strong></td><td style="white-space: nowrap;">MANAJEMEN LAYANAN TI</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>39</td><td><strong>MK39</strong></td><td style="white-space: nowrap;">ETIKA PROFESI</td><td>2</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>40</td><td><strong>MK40</strong></td><td style="white-space: nowrap;">MAGANG</td><td>5</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>41</td><td><strong>MK41</strong></td><td style="white-space: nowrap;">METODOLOGI PENELITIAN</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>42</td><td><strong>MK42</strong></td><td style="white-space: nowrap;">KETERAMPILAN INTERPERSONAL</td><td>2</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>43</td><td><strong>MK43</strong></td><td style="white-space: nowrap;">KULIAH KERJA NYATA</td><td>2</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>44</td><td><strong>MK44</strong></td><td style="white-space: nowrap;">TUGAS AKHIR</td><td>6</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>45</td><td><strong>MK45</strong></td><td style="white-space: nowrap;">TEKNOLOGI DAN MASYARAKAT</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>46</td><td><strong>MK46</strong></td><td style="white-space: nowrap;">KULIAH LAPANGAN</td><td>2</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>47</td><td><strong>MK47</strong></td><td style="white-space: nowrap;">PEMROGRAMAN MOBILE</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>48</td><td><strong>MK48</strong></td><td style="white-space: nowrap;">INTERNET UNTUK SEGALA</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>49</td><td><strong>MK49</strong></td><td style="white-space: nowrap;">TEKNOLOGI PEMROGRAMAN</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>50</td><td><strong>MK50</strong></td><td style="white-space: nowrap;">ARSITEKTUR TEKNOLOGI</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>51</td><td><strong>MK51</strong></td><td style="white-space: nowrap;">KOMPUTASI AWAN</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>52</td><td><strong>MK52</strong></td><td style="white-space: nowrap;">MANAJEMEN RISIKO TI</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>53</td><td><strong>MK53</strong></td><td style="white-space: nowrap;">MANAJEMEN PERUBAHAN</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>54</td><td><strong>MK54</strong></td><td style="white-space: nowrap;">PENGUKURAN KINERJA TI</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>55</td><td><strong>MK55</strong></td><td style="white-space: nowrap;">MANAJEMEN KEBERLANGSUNGAN BISNIS</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>56</td><td><strong>MK56</strong></td><td style="white-space: nowrap;">AUDIT SISTEM INFORMASI</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>57</td><td><strong>MK57</strong></td><td style="white-space: nowrap;">SISTEM PENDUKUNG KEPUTUSAN</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>58</td><td><strong>MK58</strong></td><td style="white-space: nowrap;">VISUALISASI INFORMASI</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>59</td><td><strong>MK59</strong></td><td style="white-space: nowrap;">SISTEM CERDAS</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>60</td><td><strong>MK60</strong></td><td style="white-space: nowrap;">TEKNIK PERAMALAN</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>61</td><td><strong>MK61</strong></td><td style="white-space: nowrap;">PENGOLAHAN CITRA</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>62</td><td><strong>MK62</strong></td><td style="white-space: nowrap;">MANAJEMEN MEREK DIGITAL</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>63</td><td><strong>MK63</strong></td><td style="white-space: nowrap;">PEMASARAN DIGITAL</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>64</td><td><strong>MK64</strong></td><td style="white-space: nowrap;">KREATIF DIGITAL</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><input type="checkbox" class="custom-checkbox"></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>65</td><td><strong>MK65</strong></td><td style="white-space: nowrap;">MANAJEMEN HUBUNGAN PELANGGAN</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                                <tr><td>66</td><td><strong>MK66</strong></td><td style="white-space: nowrap;">MANAJEMEN RANTAI PASOK</td><td>3</td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox"></td><td><input type="checkbox" class="custom-checkbox" checked></td><td><div style="display:flex; justify-content:center;"><button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button><button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button></div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Modal Tambah MK -->
+    <div class="modal-backdrop" id="modalAddMK">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Tambah Susunan Mata Kuliah</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label class="form-label">Kode MK</label>
+                        <input type="text" class="form-control" id="inputAddKodeMK" placeholder="Contoh: MK67">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nama Mata Kuliah</label>
+                        <input type="text" class="form-control" id="inputAddNamaMK" placeholder="Masukkan nama mata kuliah...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">SKS</label>
+                        <input type="number" class="form-control" id="inputAddSksMK" placeholder="Contoh: 3" min="1" max="6">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Semester</label>
+                        <select class="form-control" id="inputAddSemesterMK">
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                <button type="button" class="btn btn-primary" id="btnSaveAddMK"><i data-lucide="save"></i> Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Edit MK -->
+    <div class="modal-backdrop" id="modalEditMK">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Edit Susunan Mata Kuliah</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label class="form-label">Kode MK</label>
+                        <input type="text" class="form-control" id="inputEditKodeMK" readonly style="background: var(--bg-main)">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nama Mata Kuliah</label>
+                        <input type="text" class="form-control" id="inputEditNamaMK">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">SKS</label>
+                        <input type="number" class="form-control" id="inputEditSksMK" min="1" max="6">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Semester</label>
+                        <select class="form-control" id="inputEditSemesterMK">
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                <button type="button" class="btn btn-primary" id="btnSaveEditMK"><i data-lucide="save"></i> Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Hapus MK -->
+    <div class="modal-backdrop" id="modalDeleteMK">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Hapus Susunan Mata Kuliah</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Apakah Anda yakin ingin menghapus data <strong id="deleteTextMK"></strong>? Data yang dihapus tidak dapat dikembalikan.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                <button type="button" class="btn btn-primary" id="btnConfirmDeleteMK" style="background: var(--danger); border-color: var(--danger);"><i data-lucide="trash-2"></i> Ya, Hapus Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App JS -->
+    <script src="../js/components.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const fixIconColors = () => {
+                document.querySelectorAll('.text-danger svg, .text-danger i').forEach(el => {
+                    el.style.color = 'var(--danger)';
+                });
+            };
+            
+            setTimeout(fixIconColors, 50);
+
+            const tableBody = document.querySelector('.matrix-table tbody');
+            let currentRowToEdit = null;
+            let currentRowToDelete = null;
+
+            // 1. Logika Export Excel
+            const btnExport = document.getElementById('btnExportExcel');
+            if (btnExport) {
+                btnExport.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const table = document.querySelector('.matrix-table');
+                    if (!table) return;
+
+                    let csvContent = "data:text/csv;charset=utf-8,";
+                    const rows = table.querySelectorAll('tr');
+                    
+                    rows.forEach(row => {
+                        // Skip the aksi column
+                        const cols = Array.from(row.querySelectorAll('th, td')).slice(0, -1);
+                        const rowData = [];
+                        cols.forEach(col => {
+                            let text = "";
+                            const checkbox = col.querySelector('input[type="checkbox"]');
+                            if (checkbox) {
+                                text = checkbox.checked ? "V" : "";
+                            } else {
+                                text = col.innerText.replace(/(\r\n|\n|\r)/gm, " ").trim();
+                            }
+                            text = text.replace(/"/g, '""'); 
+                            rowData.push(`"${text}"`);
+                        });
+                        csvContent += rowData.join(",") + "\r\n";
+                    });
+
+                    const encodedUri = encodeURI(csvContent);
+                    const link = document.createElement("a");
+                    link.setAttribute("href", encodedUri);
+                    const titleText = document.title.split('-')[0].trim();
+                    const fileName = titleText.replace(/[^a-zA-Z0-9]/g, '_').replace(/_+/g, '_').replace(/_$/, '') + ".csv";
+                    link.setAttribute("download", fileName);
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                });
+            }
+
+            // Tampilkan Modal Tambah (Reset Form)
+            const btnOpenAdd = document.getElementById('btnOpenAddMK');
+            if (btnOpenAdd) {
+                btnOpenAdd.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.getElementById('inputAddKodeMK').value = '';
+                    document.getElementById('inputAddNamaMK').value = '';
+                    document.getElementById('inputAddSksMK').value = '';
+                    document.getElementById('inputAddSemesterMK').value = '1';
+                    document.getElementById('modalAddMK').classList.add('show');
+                });
+            }
+
+            // Aksi Simpan (Tambah MK)
+            const btnSaveAdd = document.getElementById('btnSaveAddMK');
+            if (btnSaveAdd) {
+                btnSaveAdd.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const kode = document.getElementById('inputAddKodeMK').value.trim();
+                    const nama = document.getElementById('inputAddNamaMK').value.trim();
+                    const sks = document.getElementById('inputAddSksMK').value.trim();
+                    const semester = parseInt(document.getElementById('inputAddSemesterMK').value);
+
+                    if (!kode || !nama || !sks) {
+                        alert('Mohon isi semua field!');
+                        return;
+                    }
+
+                    const rowCount = tableBody.querySelectorAll('tr').length + 1;
+                    const newRow = document.createElement('tr');
+                    
+                    let tds = `
+                        <td>${rowCount}</td>
+                        <td><strong>${kode}</strong></td>
+                        <td style="white-space: nowrap;">${nama}</td>
+                        <td>${sks}</td>
+                    `;
+                    
+                    for (let i = 1; i <= 8; i++) {
+                        let checked = i === semester ? 'checked' : '';
+                        tds += `<td><input type="checkbox" class="custom-checkbox" ${checked}></td>`;
+                    }
+                    
+                    tds += `
+                        <td>
+                            <div style="display:flex; justify-content:center;">
+                                <button class="icon-btn" data-modal-target="modalEditMK"><i data-lucide="edit"></i></button>
+                                <button class="icon-btn text-danger" data-modal-target="modalDeleteMK"><i data-lucide="trash-2"></i></button>
+                            </div>
+                        </td>
+                    `;
+                    
+                    newRow.innerHTML = tds;
+                    tableBody.appendChild(newRow);
+
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                    setTimeout(fixIconColors, 50);
+
+                    document.getElementById('modalAddMK').classList.remove('show');
+                    alert('Data Susunan Mata Kuliah berhasil ditambahkan!');
+                });
+            }
+
+            // Aksi Delegasi untuk Edit & Hapus
+            tableBody.addEventListener('click', (e) => {
+                const btnEdit = e.target.closest('[data-modal-target="modalEditMK"]');
+                const btnDelete = e.target.closest('[data-modal-target="modalDeleteMK"]');
+
+                if (btnEdit) {
+                    e.preventDefault();
+                    currentRowToEdit = btnEdit.closest('tr');
+                    
+                    const kodeElem = currentRowToEdit.querySelector('td:nth-child(2)');
+                    const namaElem = currentRowToEdit.querySelector('td:nth-child(3)');
+                    const sksElem = currentRowToEdit.querySelector('td:nth-child(4)');
+                    
+                    document.getElementById('inputEditKodeMK').value = kodeElem ? kodeElem.innerText.trim() : '';
+                    document.getElementById('inputEditNamaMK').value = namaElem ? namaElem.innerText.trim() : '';
+                    document.getElementById('inputEditSksMK').value = sksElem ? sksElem.innerText.trim() : '';
+                    
+                    // Temukan semester mana yang dicentang
+                    let semester = 1;
+                    for (let i = 1; i <= 8; i++) {
+                        const checkbox = currentRowToEdit.querySelector(`td:nth-child(${i+4}) input[type="checkbox"]`);
+                        if (checkbox && checkbox.checked) {
+                            semester = i;
+                            break;
+                        }
+                    }
+                    document.getElementById('inputEditSemesterMK').value = semester;
+
+                    document.getElementById('modalEditMK').classList.add('show');
+                }
+
+                if (btnDelete) {
+                    e.preventDefault();
+                    currentRowToDelete = btnDelete.closest('tr');
+                    
+                    const kodeElem = currentRowToDelete.querySelector('td:nth-child(2)');
+                    const namaElem = currentRowToDelete.querySelector('td:nth-child(3)');
+                    
+                    const kode = kodeElem ? kodeElem.innerText.trim() : '';
+                    const nama = namaElem ? namaElem.innerText.trim() : '';
+
+                    document.getElementById('deleteTextMK').innerText = `${kode} - ${nama}`;
+                    document.getElementById('modalDeleteMK').classList.add('show');
+                }
+            });
+
+            // Aksi Simpan Perubahan (Edit MK)
+            const btnSaveEdit = document.getElementById('btnSaveEditMK');
+            if (btnSaveEdit) {
+                btnSaveEdit.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (currentRowToEdit) {
+                        const kode = document.getElementById('inputEditKodeMK').value.trim();
+                        const nama = document.getElementById('inputEditNamaMK').value.trim();
+                        const sks = document.getElementById('inputEditSksMK').value.trim();
+                        const semester = parseInt(document.getElementById('inputEditSemesterMK').value);
+
+                        if (!nama || !sks) {
+                            alert('Mohon isi Nama dan SKS Mata Kuliah!');
+                            return;
+                        }
+
+                        currentRowToEdit.querySelector('td:nth-child(2)').innerHTML = `<strong>${kode}</strong>`;
+                        currentRowToEdit.querySelector('td:nth-child(3)').innerText = nama;
+                        currentRowToEdit.querySelector('td:nth-child(4)').innerText = sks;
+
+                        // Update checkboxes
+                        for (let i = 1; i <= 8; i++) {
+                            const checkbox = currentRowToEdit.querySelector(`td:nth-child(${i+4}) input[type="checkbox"]`);
+                            if (checkbox) {
+                                checkbox.checked = (i === semester);
+                            }
+                        }
+
+                        document.getElementById('modalEditMK').classList.remove('show');
+                        currentRowToEdit = null;
+                        alert('Data Susunan Mata Kuliah berhasil diubah!');
+                    }
+                });
+            }
+
+            // Aksi Konfirmasi Hapus (Hapus MK)
+            const btnConfirmDelete = document.getElementById('btnConfirmDeleteMK');
+            if (btnConfirmDelete) {
+                btnConfirmDelete.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (currentRowToDelete) {
+                        currentRowToDelete.remove();
+
+                        // Update penomoran ulang
+                        const rows = tableBody.querySelectorAll('tr');
+                        rows.forEach((row, index) => {
+                            const firstTd = row.querySelector('td:nth-child(1)');
+                            if (firstTd) firstTd.innerText = index + 1;
+                        });
+
+                        document.getElementById('modalDeleteMK').classList.remove('show');
+                        currentRowToDelete = null;
+                        alert('Data Susunan Mata Kuliah berhasil dihapus!');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

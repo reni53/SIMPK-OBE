@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Pemenuhan CPL - SIMPK OBE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .peta-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+        .peta-table th, .peta-table td { padding: 12px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: center; vertical-align: top; }
+        .peta-table th { background: var(--bg-main); font-weight: 600; position: sticky; top: 0; z-index: 10; border-top: 1px solid var(--border); }
+        .peta-table td:nth-child(1), .peta-table th:nth-child(1) { position: sticky; left: 0; background: var(--bg-main); font-weight: 600; border-right: 2px solid var(--border); width: 80px; z-index: 11; vertical-align: middle; cursor: help; }
+        .peta-table th:nth-child(1) { z-index: 12; cursor: default; }
+        
+        .cell-mk { display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: flex-start; }
+        .mk-tag { padding: 4px 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; font-size: 11px; font-weight: 600; color: var(--text-main); cursor: help; display: inline-block; box-shadow: var(--shadow-sm); width: max-content; }
+        .mk-tag:hover { background: var(--primary-light); color: var(--primary); border-color: var(--primary-light); }
+        
+        /* Perbaikan tooltip untuk Kolom CPL (Muncul ke kanan agar tidak tertutup batas kiri/atas) */
+        .peta-table td:nth-child(1).tooltip::after {
+            left: 100%;
+            top: 50%;
+            bottom: auto;
+            transform: translateY(-50%);
+            margin-left: 12px;
+            width: 320px; /* Diperlebar agar teks panjang mudah dibaca */
+            max-width: none;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <app-sidebar></app-sidebar>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <app-navbar></app-navbar>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1>Peta Pemenuhan CPL</h1>
+                        <p>Matriks persebaran pemenuhan CPL terhadap Mata Kuliah berdasarkan Semester.</p>
+                    </div>
+                    <div class="quick-actions">
+                        <button type="button" class="btn btn-outline" id="btnExportExcel"><i data-lucide="download"></i> Export Excel</button>
+                    </div>
+                </div>
+
+                <!-- TABEL PETA PEMENUHAN CPL -->
+                <div class="card" style="padding: 0;">
+                    <div class="table-responsive" style="max-height: 70vh;">
+                        <table class="peta-table">
+                            <thead>
+                                <tr>
+                                    <th>CPL</th>
+                                    <th width="11%">Semester 1</th>
+                                    <th width="11%">Semester 2</th>
+                                    <th width="11%">Semester 3</th>
+                                    <th width="11%">Semester 4</th>
+                                    <th width="11%">Semester 5</th>
+                                    <th width="11%">Semester 6</th>
+                                    <th width="11%">Semester 7</th>
+                                    <th width="11%">Semester 8</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="tooltip tooltip-bottom" data-tooltip="Mampu memahami, menganalisis, dan menilai konsep dasar dan peran sistem informasi dalam mengelola data dan memberikan rekomendasi pengambilan keputusan pada proses dan sistem organisasi.">CPL01</td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PENGANTAR SISTEM INFORMASI">MK04</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="LITERASI TIK">MK06</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <tr>
+                                    <td class="tooltip tooltip-bottom" data-tooltip="Mampu merancang dan menggunakan database, serta mengolah dan menganalisa data dengan alat dan teknik pengolahan data">CPL02</td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MATEMATIKA DISKRIT">MK07</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="LOGIKA DAN METODE BERFIKIR KRITIS">MK10</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN DATA">MK11</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="SISTEM DAN MANAJEMEN BASIS DATA">MK21</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <tr>
+                                    <td class="tooltip tooltip-bottom" data-tooltip="Mampu memahami dan menggunakan berbagai metodologi pengembangan sistem beserta alat pemodelan sistem dan menganalisa kebutuhan pengguna dalam membangun sistem informasi untuk mencapai tujuan organisasi">CPL03</td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="ALGORITMA DAN PEMROGRAMAN">MK05</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="STRUKTUR DATA">MK12</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PEMROGRAMAN BERORIENTASI OBJEK">MK18</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="ANALISIS DAN PERANCANGAN SISTEM INFORMASI">MK19</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="DESAIN UI/UX">MK20</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PEMROGRAMAN WEB">MK22</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PENGUJIAN PERANGKAT LUNAK">MK29</span></div></td>
+                                    <td></td><td></td><td></td>
+                                </tr>
+                                <tr>
+                                    <td class="tooltip tooltip-bottom" data-tooltip="Mampu membuat perencanaan infrastruktur TI, arsitektur jaringan, layanan fisik dan cloud, menganalisa konsep identifikasi, otentikasi, otorisasi akses dalam konteks melindungi orang dan perangkat">CPL04</td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="LITERASI TIK">MK06</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="SISTEM OPERASI">MK13</span></div></td>
+                                    <td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="DESAIN DAN MANAJEMEN JARINGAN KOMPUTER">MK27</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PROTEKSI ASET INFORMASI">MK31</span></div></td>
+                                    <td></td><td></td><td></td>
+                                </tr>
+                                <tr>
+                                    <td class="tooltip tooltip-bottom" data-tooltip="Mampu memahami dan menerapkan kode etik dalam penggunaan informasi dan data pada perancangan, implementasi, dan penggunaan suatu sistem">CPL05</td>
+                                    <td></td><td></td><td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="ETIKA PROFESI">MK39</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MAGANG">MK40</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KETERAMPILAN INTERPERSONAL">MK42</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH KERJA NYATA">MK43</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TUGAS AKHIR">MK44</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TEKNOLOGI DAN MASYARAKAT">MK45</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH LAPANGAN">MK46</span></div></td>
+                                </tr>
+                                <tr>
+                                    <td class="tooltip tooltip-bottom" data-tooltip="Memiliki kemampuan merencanakan, menerapkan, memelihara dan meningkatkan sistem informasi organisasi untuk mencapai tujuan dan sasaran organisasi yang strategis baik jangka pendek maupun jangka panjang.">CPL06</td>
+                                    <td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PENGANTAR MANAJEMEN">MK14</span></div></td>
+                                    <td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN INVESTASI TI">MK30</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TATA KELOLA TI">MK33</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PERENCANAAN STRATEGIS SI/TI">MK37</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN LAYANAN TI">MK38</span></div></td>
+                                    <td></td><td></td>
+                                </tr>
+                                <tr>
+                                    <td class="tooltip tooltip-bottom" data-tooltip="Mampu memahami, mengidentifikasi dan menerapkan konsep, teknik dan metodologi manajemen proyek sistem informasi.">CPL07</td>
+                                    <td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN PROYEK SISTEM INFORMASI">MK23</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="CAPSTONE PROJECT">MK34</span></div></td>
+                                    <td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MAGANG">MK40</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH KERJA NYATA">MK43</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TUGAS AKHIR">MK44</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TEKNOLOGI DAN MASYARAKAT">MK45</span></div></td>
+                                </tr>
+                                <tr>
+                                    <td class="tooltip tooltip-bottom" data-tooltip="Mampu memahami dan menerapkan konsep, metode, teknik, dan tahapan data mining serta visualisasi data dalam pengolahan data, pengorganisasian data, dan penyajian informasi yang efektif, efisien, dan estetik">CPL08</td>
+                                    <td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN DATA">MK11</span></div></td>
+                                    <td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="DATA SCIENCE">MK24</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="RISET OPERASI">MK28</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="DATA WAREHOUSE DAN DATA MINING">MK32</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="STATISTIK">MK35</span></div></td>
+                                    <td></td><td></td><td></td>
+                                </tr>
+                                <tr>
+                                    <td class="tooltip tooltip-bottom" data-tooltip="Mampu memahami dan menerapkan model sistem, metode dan berbagai teknik peningkatan bisnis proses, peluang inovasi digital dalam pengelolaan bisnis bidang kesehatan yang memanfaatkan teknologi">CPL09</td>
+                                    <td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MANAJEMEN PROSES BISNIS">MK15</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KEWIRAUSAHAAN">MK16</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PENGANTAR AKUNTANSI">MK17</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="SISTEM ENTERPRISE">MK25</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="RINTISAN BISNIS DIGITAL">MK26</span></div></td>
+                                    <td></td><td></td><td></td><td></td>
+                                </tr>
+                                <tr>
+                                    <td class="tooltip tooltip-bottom" data-tooltip="Mampu menunjukkan sikap profesionalitas, integritas, dan berjati diri islami yang dilengkapi dengan kemampuan komunikasi, kepemimpinan, bekerja sama dan bertanggung jawab atas pekerjaan di bidang keahliannya, bermasyarakat, berbangsa, dan bernegara sebagai warga negara yang bangga dan cinta tanah air berlandaskan nilai ahlus sunah waljamahah">CPL10</td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="AGAMA">MK01</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="ASWAJA">MK08</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KEWARGANEGARAAN">MK09</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <tr>
+                                    <td class="tooltip tooltip-bottom" data-tooltip="Mampu menunjukkan sikap taat hukum, disiplin, dan menghargai keanekaragaman melalui internalisasi nilai, norma, etika akademik, semangat kemandirian, kejuangan, dan kewirausahaan">CPL11</td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="PANCASILA">MK02</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KEWARGANEGARAAN">MK09</span></div></td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td>
+                                </tr>
+                                <tr>
+                                    <td class="tooltip tooltip-bottom" data-tooltip="Mampu menunjukkan kinerja mandiri, bermutu, terukur, berfikir logis, kritis, sistematis, dan inovatif, komunikatif dalam mengembangkan ilmu pengetahuan yang memperhatikan nilai humaniora sesuai bidang keahliannya">CPL12</td>
+                                    <td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="LOGIKA DAN METODE BERFIKIR KRITIS">MK10</span></div></td>
+                                    <td></td><td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH KERJA NYATA">MK43</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TUGAS AKHIR">MK44</span></div></td>
+                                </tr>
+                                <tr>
+                                    <td class="tooltip tooltip-bottom" data-tooltip="Mampu mengkaji implikasi pengembangan ilmu pengetahuan dengan menerapkan keahliannya dalam rangka menghasilkan solusi, menyusun deskripsi saintifik hasil kajian dalam bentuk laporan ilmiah yang sahih dan original dan memelihara serta mengembangan jaringan kerja dengan pembimbing, kolega, sejawat baik di dalam maupun di luar lembaga">CPL13</td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="BAHASA INDONESIA">MK03</span></div></td>
+                                    <td></td><td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="BAHASA INGGRIS">MK36</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="METODOLOGI PENELITIAN">MK41</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH KERJA NYATA">MK43</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TUGAS AKHIR">MK44</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TEKNOLOGI DAN MASYARAKAT">MK45</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH LAPANGAN">MK46</span></div></td>
+                                </tr>
+                                <tr>
+                                    <td class="tooltip tooltip-bottom" data-tooltip="Mampu melakukan evaluasi diri dan supervisi terhadap penyelesaian pekerjaan sebagai wujud tanggung jawab atas pencapaian hasil kelompok kerja">CPL14</td>
+                                    <td></td><td></td><td></td><td></td><td></td><td></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="MAGANG">MK40</span><span class="mk-tag tooltip tooltip-bottom" data-tooltip="KULIAH KERJA NYATA">MK43</span></div></td>
+                                    <td><div class="cell-mk"><span class="mk-tag tooltip tooltip-bottom" data-tooltip="TUGAS AKHIR">MK44</span></div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- App JS -->
+    <script src="../js/components.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const btnExport = document.getElementById('btnExportExcel');
+            if (btnExport) {
+                btnExport.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const table = document.querySelector('.peta-table');
+                    if (!table) return;
+
+                    let csvContent = "data:text/csv;charset=utf-8,";
+                    const rows = table.querySelectorAll('tr');
+                    
+                    rows.forEach(row => {
+                        const cols = row.querySelectorAll('th, td');
+                        const rowData = [];
+                        cols.forEach(col => {
+                            let text = "";
+                            const tags = col.querySelectorAll('.mk-tag');
+                            if (tags.length > 0) {
+                                let tagTexts = [];
+                                tags.forEach(tag => {
+                                    let tagTooltip = tag.getAttribute('data-tooltip') || '';
+                                    let tagCode = tag.innerText.trim();
+                                    tagTexts.push(tagTooltip ? `${tagCode} - ${tagTooltip}` : tagCode);
+                                });
+                                text = tagTexts.join(" | ");
+                            } else {
+                                if (col.classList.contains('tooltip') && col.getAttribute('data-tooltip')) {
+                                     text = col.innerText.trim() + " - " + col.getAttribute('data-tooltip').replace(/(\r\n|\n|\r)/gm, " ").trim();
+                                } else {
+                                     text = col.innerText.replace(/(\r\n|\n|\r)/gm, " ").trim();
+                                }
+                            }
+                            text = text.replace(/"/g, '""'); 
+                            rowData.push(`"${text}"`);
+                        });
+                        csvContent += rowData.join(",") + "\r\n";
+                    });
+
+                    const encodedUri = encodeURI(csvContent);
+                    const link = document.createElement("a");
+                    link.setAttribute("href", encodedUri);
+                    const titleText = document.title.split('-')[0].trim();
+                    const fileName = titleText.replace(/[^a-zA-Z0-9]/g, '_').replace(/_+/g, '_').replace(/_$/, '') + ".csv";
+                    link.setAttribute("download", fileName);
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

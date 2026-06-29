@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Profil Lulusan - SIMPK OBE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <app-sidebar></app-sidebar>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <app-navbar></app-navbar>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1>Data Profil Lulusan (PL)</h1>
+                        <p>Kelola data profil lulusan program studi untuk pemetaan OBE.</p>
+                    </div>
+                    <div class="quick-actions">
+                        <button type="button" class="btn btn-outline" id="btnImportExcel"><i data-lucide="upload"></i> Import Excel</button>
+                        <button type="button" class="btn btn-outline" id="btnExportExcel"><i data-lucide="download"></i> Export Excel</button>
+                        <button type="button" class="btn btn-primary" id="btnOpenAddPL" data-modal-target="modalAddPL">
+                            <i data-lucide="plus"></i> Tambah PL
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TABLE DATA -->
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th width="5%">No</th>
+                                    <th width="15%">Kode PL</th>
+                                    <th>Profil Lulusan (PL)</th>
+                                    <th width="15%">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td><span class="badge badge-gray">PL1</span></td>
+                                    <td>lulusan memiliki kemampuan untuk merencanakan, menganalisis, merancang, membangun, mengujicoba, menerapkan, dan mengevaluasi sistem informasi (bidang x) dalam sebuah proyek yang selaras dengan tujuan organisasi (peta okupasi dalam KKNI Bidang TIK dan IS2020)</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeletePL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><span class="badge badge-gray">PL2</span></td>
+                                    <td>lulusan memiliki kemampuan memahami, menerapkan, dan mengintegrasikan model bisnis dengan menggunakan metode dan berbagai teknik peningkatan bisnis proses yang mendatangkan suatu nilai tambah bagi organisasi (peta okupasi dalam KKNI Bidang TIK dan IS2020)</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeletePL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><span class="badge badge-gray">PL3</span></td>
+                                    <td>Lulusan memiliki kemampuan untuk mengolah, menganalisis, dan menyajikan data yang dikembangkan dengan konsep big data dan business intelligence untuk membantu dalam proses pengambilan keputusan (peta okupasi dalam KKNI Bidang TIK)</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeletePL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><span class="badge badge-gray">PL4</span></td>
+                                    <td>Lulusan memiliki sikap religius, beretika, dan peka terhadap lingkungan sosial sebagai seorang warga negara dengan berlandaskan nilai ahlussunah waljamaah (Aswaja).</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeletePL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><span class="badge badge-gray">PL5</span></td>
+                                    <td>Lulusan memiliki kemampuan berpikir kritis dan inovatif, bekerja mandiri, membuat keputusan tepat, mendokumentasikan data dengan benar, menyusun karya ilmiah, berkomunikasi efektif, membangun jaringan kerja, bertanggung jawab atas hasil tim, dan mengelola pembelajaran secara mandiri sesuai bidang keahliannya</td>
+                                    <td>
+                                        <button type="button" class="icon-btn" data-modal-target="modalEditPL"><i data-lucide="edit"></i></button>
+                                        <button type="button" class="icon-btn text-danger" data-modal-target="modalDeletePL"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Modal Tambah PL -->
+    <div class="modal-backdrop" id="modalAddPL">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Tambah Profil Lulusan</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label class="form-label">Kode PL</label>
+                        <input type="text" class="form-control" id="inputAddKodePL" placeholder="Contoh: PL6">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Profil Lulusan (PL)</label>
+                        <textarea class="form-control" id="inputAddDescPL" placeholder="Masukkan detail profil lulusan..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                <button type="button" class="btn btn-primary" id="btnSaveAddPL"><i data-lucide="save"></i> Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Edit PL -->
+    <div class="modal-backdrop" id="modalEditPL">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Edit Profil Lulusan</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label class="form-label">Kode PL</label>
+                        <input type="text" class="form-control" id="inputEditKodePL" value="PL1">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Profil Lulusan (PL)</label>
+                        <textarea class="form-control" id="inputEditDescPL" style="min-height: 100px;">lulusan memiliki kemampuan untuk merencanakan, menganalisis, merancang, membangun, mengujicoba, menerapkan, dan mengevaluasi sistem informasi (bidang x) dalam sebuah proyek yang selaras dengan tujuan organisasi (peta okupasi dalam KKNI Bidang TIK dan IS2020)</textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                <button type="button" class="btn btn-primary" id="btnSaveEditPL"><i data-lucide="save"></i> Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Hapus PL -->
+    <div class="modal-backdrop" id="modalDeletePL">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Hapus Profil Lulusan</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Apakah Anda yakin ingin menghapus data <strong id="deleteTextPL">PL1</strong>? Data yang dihapus tidak dapat dikembalikan dan dapat mempengaruhi pemetaan matriks (mapping) yang terkait dengan Profil Lulusan ini.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                <button type="button" class="btn btn-primary" style="background: var(--danger);" id="btnConfirmDeletePL"><i data-lucide="trash-2"></i> Ya, Hapus Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Import PL -->
+    <div class="modal-backdrop" id="modalImportPL">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Import Profil Lulusan dari Excel</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted" style="font-size: 13px; margin-bottom: 16px;">
+                    Upload file Excel (.xlsx, .csv) untuk menambahkan atau memperbarui data Profil Lulusan secara massal. Pastikan format file sesuai dengan template yang disediakan.
+                </p>
+                <div class="form-group">
+                    <label for="fileUpload" class="form-label">Pilih File Excel</label>
+                    <input type="file" class="form-control" id="fileUpload" accept=".xlsx, .csv">
+                </div>
+                <a href="#" class="btn-link" style="font-size: 13px; text-decoration: none;">Unduh Template Format Excel</a>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                <button type="button" class="btn btn-primary" id="btnConfirmImportPL"><i data-lucide="upload"></i> Import Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App JS -->
+    <script src="../js/components.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const fixIconColors = () => {
+                document.querySelectorAll('.text-danger svg, .text-danger i').forEach(el => {
+                    el.style.color = 'var(--danger)';
+                });
+            };
+            
+            setTimeout(fixIconColors, 50);
+
+            const tableBody = document.querySelector('.table tbody');
+            let currentRowToEdit = null;
+            let currentRowToDelete = null;
+
+            // 1. FUNGSI EKSPOR KE EXCEL (CSV)
+            const btnExport = document.getElementById('btnExportExcel');
+            if (btnExport) {
+                btnExport.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const table = document.querySelector('.table');
+                    if (!table) return;
+
+                    let csvContent = "data:text/csv;charset=utf-8,";
+                    const rows = table.querySelectorAll('tr');
+                    
+                    // Header
+                    const headerData = ["No", "Kode PL", "Profil Lulusan (PL)"];
+                    csvContent += headerData.join(",") + "\r\n";
+
+                    // Body
+                    const bodyRows = table.querySelector('tbody').querySelectorAll('tr');
+                    bodyRows.forEach(row => {
+                        const cols = row.querySelectorAll('td');
+                        const rowData = [];
+                        // Kolom 0: No, Kolom 1: Kode, Kolom 2: Deskripsi
+                        rowData.push(`"${cols[0].innerText.trim()}"`);
+                        rowData.push(`"${cols[1].innerText.trim()}"`);
+                        let desc = cols[2].innerText.replace(/(\r\n|\n|\r)/gm, " ").trim();
+                        desc = desc.replace(/"/g, '""'); // Escape double quotes
+                        rowData.push(`"${desc}"`);
+                        
+                        csvContent += rowData.join(",") + "\r\n";
+                    });
+
+                    const encodedUri = encodeURI(csvContent);
+                    const link = document.createElement("a");
+                    link.setAttribute("href", encodedUri);
+                    link.setAttribute("download", "Data_Profil_Lulusan.csv");
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                });
+            }
+
+            // 2. FUNGSI IMPORT DARI EXCEL
+            document.getElementById('btnImportExcel').addEventListener('click', () => document.getElementById('modalImportPL').classList.add('show'));
+            document.getElementById('btnConfirmImportPL').addEventListener('click', () => alert('Fungsi import akan diimplementasikan. Untuk saat ini, file yang Anda pilih akan diproses di sisi server.'));
+
+
+            // Tampilkan Modal Tambah (Reset Form)
+            const btnOpenAdd = document.getElementById('btnOpenAddPL');
+            if(btnOpenAdd) {
+                btnOpenAdd.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.getElementById('inputAddKodePL').value = '';
+                    document.getElementById('inputAddDescPL').value = '';
+                    document.getElementById('modalAddPL').classList.add('show');
+                });
+            }
+
+            // 3. FUNGSI TAMBAH DATA (CREATE)
+            const btnSaveAddPL = document.getElementById('btnSaveAddPL');
+            if(btnSaveAddPL) {
+                btnSaveAddPL.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const kode = document.getElementById('inputAddKodePL').value.trim();
+                    const desc = document.getElementById('inputAddDescPL').value.trim();
+                    
+                    if(!kode || !desc) {
+                        alert('Mohon isi Kode PL dan Profil Lulusan!');
+                        return;
+                    }
+
+                    // Buat baris baru
+                    const rowCount = tableBody.querySelectorAll('tr').length + 1;
+                    const newRow = document.createElement('tr');
+                    newRow.innerHTML = `
+                        <td>${rowCount}</td>
+                        <td><span class="badge badge-gray">${kode}</span></td>
+                        <td>${desc}</td>
+                        <td>
+                            <button type="button" class="icon-btn" data-modal-target="modalEditPL"><i data-lucide="edit"></i></button>
+                            <button type="button" class="icon-btn text-danger" data-modal-target="modalDeletePL"><i data-lucide="trash-2"></i></button>
+                        </td>
+                    `;
+                    tableBody.appendChild(newRow);
+                    
+                    if(typeof lucide !== 'undefined') lucide.createIcons();
+                    setTimeout(fixIconColors, 50);
+                    
+                    // Tutup modal
+                    document.getElementById('modalAddPL').classList.remove('show');
+                    
+                    // Tampilkan notifikasi berhasil
+                    alert('Data Profil Lulusan berhasil ditambahkan!');
+                });
+            }
+
+            // 4. FUNGSI EDIT & HAPUS (UPDATE & DELETE) - Event Delegation
+            tableBody.addEventListener('click', (e) => {
+                const btnEdit = e.target.closest('[data-modal-target="modalEditPL"]');
+                const btnDelete = e.target.closest('[data-modal-target="modalDeletePL"]');
+                
+                if(btnEdit) {
+                    e.preventDefault();
+                    currentRowToEdit = btnEdit.closest('tr');
+                    
+                    const kodeElem = currentRowToEdit.querySelector('td:nth-child(2)');
+                    const descElem = currentRowToEdit.querySelector('td:nth-child(3)');
+                    
+                    document.getElementById('inputEditKodePL').value = kodeElem ? kodeElem.innerText.trim() : '';
+                    document.getElementById('inputEditDescPL').value = descElem ? descElem.innerText.trim() : '';
+
+                    document.getElementById('modalEditPL').classList.add('show');
+                }
+                
+                if(btnDelete) {
+                    e.preventDefault();
+                    currentRowToDelete = btnDelete.closest('tr');
+                    
+                    const kodeElem = currentRowToDelete.querySelector('td:nth-child(2)');
+                    document.getElementById('deleteTextPL').innerText = kodeElem ? kodeElem.innerText.trim() : '';
+
+                    document.getElementById('modalDeletePL').classList.add('show');
+                }
+            });
+
+            // Aksi Simpan Perubahan (Modal Edit)
+            const btnSaveEditPL = document.getElementById('btnSaveEditPL');
+            if(btnSaveEditPL) {
+                btnSaveEditPL.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if(currentRowToEdit) {
+                        const newKode = document.getElementById('inputEditKodePL').value.trim();
+                        const newDesc = document.getElementById('inputEditDescPL').value.trim();
+                        
+                        if(!newKode || !newDesc) {
+                            alert('Mohon isi Kode PL dan Profil Lulusan!');
+                            return;
+                        }
+
+                        currentRowToEdit.querySelector('td:nth-child(2)').innerHTML = `<span class="badge badge-gray">${newKode}</span>`;
+                        currentRowToEdit.querySelector('td:nth-child(3)').innerText = newDesc;
+                        
+                        document.getElementById('modalEditPL').classList.remove('show');
+                        currentRowToEdit = null;
+                    }
+                });
+            }
+
+            // Aksi Konfirmasi Hapus (Modal Hapus)
+            const btnConfirmDeletePL = document.getElementById('btnConfirmDeletePL');
+            if(btnConfirmDeletePL) {
+                btnConfirmDeletePL.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if(currentRowToDelete) {
+                        currentRowToDelete.remove();
+                        
+                        // Update penomoran ulang
+                        const rows = tableBody.querySelectorAll('tr');
+                        rows.forEach((row, index) => {
+                            const firstTd = row.querySelector('td:nth-child(1)');
+                            if(firstTd) firstTd.innerText = index + 1;
+                        });
+                        
+                        document.getElementById('modalDeletePL').classList.remove('show');
+                        currentRowToDelete = null;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

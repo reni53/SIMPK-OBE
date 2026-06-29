@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - SIMPK OBE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <app-sidebar></app-sidebar>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <app-navbar></app-navbar>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1>Manajemen Pengguna</h1>
+                        <p>Kelola data akun pengguna, dosen, staf akademik, dan mahasiswa di dalam sistem.</p>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="btn btn-outline"><i data-lucide="download"></i> Export Data</button>
+                        <button class="btn btn-primary" data-modal-target="modalAddUser"><i data-lucide="user-plus"></i> Tambah Pengguna</button>
+                    </div>
+                </div>
+
+                <!-- DATA PENGGUNA -->
+                <div class="card">
+                    <div class="card-header" style="border-bottom: none; padding-bottom: 0;">
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                            <div class="search-bar" style="width: 300px; border: 1px solid var(--border);">
+                                <i data-lucide="search" class="text-muted"></i>
+                                <input type="text" placeholder="Cari nama, NIDN, atau email...">
+                            </div>
+                            <select class="form-control" style="width: 200px;">
+                                <option value="">Semua Peran (Role)</option>
+                                <option value="admin">Admin Prodi</option>
+                                <option value="kaprodi">Kaprodi</option>
+                                <option value="dosen">Dosen / DPA</option>
+                                <option value="mahasiswa">Mahasiswa</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-responsive mt-4">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th width="25%">Pengguna</th>
+                                    <th width="15%">NIDN / NIM</th>
+                                    <th width="15%">Role Akses</th>
+                                    <th width="20%">Kontak (Email)</th>
+                                    <th width="10%">Status</th>
+                                    <th width="15%">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <img src="https://ui-avatars.com/api/?name=Budi+Santoso&background=2563EB&color=fff" alt="Avatar" style="width: 36px; height: 36px; border-radius: 50%;">
+                                            <strong>Dr. Budi Santoso, M.Kom.</strong>
+                                        </div>
+                                    </td>
+                                    <td>0011223344</td>
+                                    <td><span class="badge badge-warning" style="position:static;">Kaprodi</span></td>
+                                    <td>budi.santoso@univ.ac.id</td>
+                                    <td><span class="badge badge-success" style="position:static;">Aktif</span></td>
+                                    <td>
+                                        <div style="display:flex; gap: 4px;">
+                                            <button class="icon-btn" title="Edit User"><i data-lucide="edit"></i></button>
+                                            <button class="icon-btn text-danger" title="Hapus User"><i data-lucide="trash-2"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <img src="https://ui-avatars.com/api/?name=Siti+Aminah&background=10B981&color=fff" alt="Avatar" style="width: 36px; height: 36px; border-radius: 50%;">
+                                            <strong>Siti Aminah, M.Kom.</strong>
+                                        </div>
+                                    </td>
+                                    <td>0022334455</td>
+                                    <td><span class="badge badge-gray" style="position:static;">Dosen</span></td>
+                                    <td>siti.aminah@univ.ac.id</td>
+                                    <td><span class="badge badge-success" style="position:static;">Aktif</span></td>
+                                    <td>
+                                        <div style="display:flex; gap: 4px;">
+                                            <button class="icon-btn" title="Edit User"><i data-lucide="edit"></i></button>
+                                            <button class="icon-btn text-danger" title="Hapus User"><i data-lucide="trash-2"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <img src="https://ui-avatars.com/api/?name=Admin+Sistem&background=F59E0B&color=fff" alt="Avatar" style="width: 36px; height: 36px; border-radius: 50%;">
+                                            <strong>Admin Kurikulum</strong>
+                                        </div>
+                                    </td>
+                                    <td>-</td>
+                                    <td><span class="badge badge-danger" style="position:static;">Admin Prodi</span></td>
+                                    <td>admin.kurikulum@univ.ac.id</td>
+                                    <td><span class="badge badge-success" style="position:static;">Aktif</span></td>
+                                    <td>
+                                        <div style="display:flex; gap: 4px;">
+                                            <button class="icon-btn" title="Edit User"><i data-lucide="edit"></i></button>
+                                            <button class="icon-btn text-danger" title="Hapus User"><i data-lucide="trash-2"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL TAMBAH PENGGUNA -->
+    <div class="modal-backdrop" id="modalAddUser">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Tambah Pengguna Baru</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group"><label class="form-label">Nama Lengkap</label><input type="text" class="form-control" placeholder="Masukkan nama lengkap"></div>
+                    <div class="form-group"><label class="form-label">NIDN / NIM</label><input type="text" class="form-control" placeholder="Masukkan NIDN atau NIM"></div>
+                    <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-control" placeholder="nama@univ.ac.id"></div>
+                    <div class="form-group"><label class="form-label">Peran (Role)</label><select class="form-control"><option value="dosen">Dosen / DPA</option><option value="kaprodi">Kaprodi</option><option value="admin">Admin Prodi</option><option value="mahasiswa">Mahasiswa</option></select></div>
+                    <div class="form-group mb-0"><label class="form-label">Password Default</label><input type="password" class="form-control" value="password123"><span style="font-size: 11px; color: var(--text-muted); margin-top: 4px; display: block;">Pengguna dapat mengganti password setelah login.</span></div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-modal-close>Batal</button>
+                <button class="btn btn-primary" data-modal-close>Simpan Pengguna</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App JS -->
+    <script src="../js/components.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const fixIconColors = () => {
+                document.querySelectorAll('.text-danger svg, .text-danger i').forEach(el => {
+                    el.style.color = 'var(--danger)';
+                });
+            };
+            setTimeout(fixIconColors, 50);
+        });
+    </script>
+</body>
+</html>

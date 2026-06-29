@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Bahan Kajian - SIMPK OBE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <app-sidebar></app-sidebar>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TOP NAVBAR -->
+            <app-navbar></app-navbar>
+
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1>Data Bahan Kajian (BK)</h1>
+                        <p>Kelola daftar Bahan Kajian sebagai dasar pembentukan Mata Kuliah dalam kurikulum.</p>
+                    </div>
+                    <div class="quick-actions">
+                        <button type="button" class="btn btn-outline" id="btnImportExcel" data-modal-target="modalImportBK"><i data-lucide="upload"></i> Import Excel</button>
+                        <button type="button" class="btn btn-outline" id="btnExportExcel"><i data-lucide="download"></i> Export Excel</button>
+                        <button type="button" class="btn btn-primary" id="btnOpenAddBK" data-modal-target="modalAddBK">
+                            <i data-lucide="plus"></i> Tambah BK
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TABLE DATA -->
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th width="5%">No</th>
+                                    <th width="10%">Kode BK</th>
+                                    <th width="20%">Bahan Kajian</th>
+                                    <th width="40%">Deskripsi Kompetensi</th>
+                                    <th width="15%">Referensi</th>
+                                    <th width="10%">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td><span class="badge badge-gray">BK01</span></td>
+                                    <td><strong>Foundation of Information Systems</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Memperkenalkan konsep dasar sistem informasi (hardware, software, dan information acquisition) untuk mendukung proses bisnis transaksional, keputusan, dan kolaboratif dengan menggunakan alat dan metode pengembangan IS yang relevan dalam membuat rekomendasi analisis bisnis organisasi, dan menilai proses dan sistem.</td>
+                                    <td><span class="badge badge-success" style="background: var(--primary-light); color: var(--primary);">Utama IS2020</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><span class="badge badge-gray">BK02</span></td>
+                                    <td><strong>Data / information Management</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Fokus pada cara mengelola data dan informasi sebagai aset bisnis, termasuk teknik penyimpanan, pengambilan, dan pengolahan basis data serta prinsip-prinsip manajemen beserta keamanan basis data, termasuk ketrampilan dalam melindungi informasi yang sensitif.</td>
+                                    <td><span class="badge badge-success" style="background: var(--primary-light); color: var(--primary);">Utama IS2020</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><span class="badge badge-gray">BK03</span></td>
+                                    <td><strong>IT Infrastructure</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Fokus pada enterprise architecture yang mencakup pemahaman tentang komponen fisik dan virtual yang membentuk infrastruktur IT, termasuk perangkat keras, perangkat lunak, jaringan, dan cloud computing yang mendukung operasional sistem informasi.</td>
+                                    <td><span class="badge badge-success" style="background: var(--primary-light); color: var(--primary);">Utama IS2020</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td><span class="badge badge-gray">BK04</span></td>
+                                    <td><strong>IS Project Management</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Pembelajaran tentang metodologi dan teknik manajemen proyek untuk mengelola proyek-proyek sistem informasi, termasuk perencanaan, pengorganisasian, pengendalian, dan penutupan proyek dengan pendekatan yang profesional, proaktif, kolaboratif, serta terarah pada tujuan.</td>
+                                    <td><span class="badge badge-success" style="background: var(--primary-light); color: var(--primary);">Utama IS2020</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td><span class="badge badge-gray">BK05</span></td>
+                                    <td><strong>Systems Analysis & Design</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Mempelajari proses analisis kebutuhan dan desain sistem informasi yang efektif, termasuk teknik pemodelan sistem, pengembangan diagram, dan pembuatan spesifikasi sistem yang berorientasi pada tujuan dalam semua aspek analisis dan desain sistem.</td>
+                                    <td><span class="badge badge-success" style="background: var(--primary-light); color: var(--primary);">Utama IS2020</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td><span class="badge badge-gray">BK06</span></td>
+                                    <td><strong>IS Management and Strategy</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Fokus pada pengembangan strategi untuk pengelolaan sistem informasi yang selaras dengan tujuan bisnis, termasuk pengelolaan sumber daya IT, tata kelola IT, dan penerapan kebijakan teknologi, dan mengevaluasi pengambilan keputusan terkait IT organisasi, serta implementasi rencana strategis untuk sistem informasi. Selain itu, kompetensi ini menekankan kepatuhan sistem informasi terhadap kebijakan, hukum, dan regulasi yang berlaku, manajemen risiko organisasi dan pengembangan rencana mitigasi risiko, serta kemampuan untuk menciptakan kebijakan pengadaan IT dan negosiasi kontrak IT. Termasuk mencakup pengembangan rencana pengelolaan tenaga kerja, penerapan framework manajemen layanan terkemuka seperti ITIL dan CMMI, serta penggunaan framework tata kelola seperti COBIT dan TOGAF untuk menyelaraskan sistem informasi dengan strategi organisasi.</td>
+                                    <td><span class="badge badge-success" style="background: var(--primary-light); color: var(--primary);">Utama IS2020</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td><span class="badge badge-gray">BK07</span></td>
+                                    <td><strong>Application Development / Programming</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Fokus dalam pengembangan aplikasi dan pemrograman, termasuk penggunaan bahasa pemrograman, framework, dan alat pengembangan untuk menciptakan solusi perangkat lunak.</td>
+                                    <td><span class="badge badge-success" style="background: var(--primary-light); color: var(--primary);">Utama IS2020</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td><span class="badge badge-gray">BK08</span></td>
+                                    <td><strong>Secure Computing</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Menekankan pada pentingnya keamanan informasi dan sistem, termasuk konsep dasar keamanan komputer, enkripsi, pengelolaan ancaman, dan pengendalian akses dengan memprioritaskan faktor risiko terhadap aset informasi.</td>
+                                    <td><span class="badge badge-success" style="background: var(--primary-light); color: var(--primary);">Utama IS2020</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td><span class="badge badge-gray">BK09</span></td>
+                                    <td><strong>Ethics, use and implications for society</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Mengeksplorasi aspek etika penggunaan teknologi informasi, dampak sosial, privasi, dan implikasi hukum dari implementasi sistem informasi dalam masyarakat.</td>
+                                    <td><span class="badge badge-success" style="background: var(--primary-light); color: var(--primary);">Utama IS2020</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td><span class="badge badge-gray">BK10</span></td>
+                                    <td><strong>Internship</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Program magang yang memberikan pengalaman praktis bagi mahasiswa dalam dunia kerja nyata di bidang sistem informasi, memungkinkan mahasiswa menerapkan pengetahuan yang telah diperoleh di lingkungan profesional.</td>
+                                    <td><span class="badge badge-success" style="background: var(--primary-light); color: var(--primary);">Utama IABEE</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>11</td>
+                                    <td><span class="badge badge-gray">BK11</span></td>
+                                    <td><strong>Mathematics and statistics</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Membangun dasar pengetahuan matematika dan statistik yang diperlukan untuk analisis data, pemodelan, dan pengambilan keputusan yang berbasis data dalam sistem informasi.</td>
+                                    <td><span class="badge badge-success" style="background: var(--primary-light); color: var(--primary);">Utama IABEE</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>12</td>
+                                    <td><span class="badge badge-gray">BK12</span></td>
+                                    <td><strong>Research Methodology</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Mencakup langkah-langkah sistematis dalam melakukan penelitian di bidang bimbingan dan konseling, mulai dari perumusan masalah penelitian, tinjauan literatur, pemilihan metode penelitian (kualitatif, kuantitatif, atau campuran), pengumpulan data, hingga analisis data dan interpretasi hasil.</td>
+                                    <td><span class="badge badge-gray">Umum ......</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>13</td>
+                                    <td><span class="badge badge-gray">BK13</span></td>
+                                    <td><strong>Data / Business Analytics</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Memperkenalkan teknik dan alat analisis data untuk pengambilan keputusan bisnis, termasuk penggunaan big data, data mining, dan analisis prediktif untuk mendapatkan wawasan bisnis yang berharga.</td>
+                                    <td><span class="badge badge-warning" style="background: #FEF3C7; color: #B45309;">Pendukung IS2020</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>14</td>
+                                    <td><span class="badge badge-gray">BK14</span></td>
+                                    <td><strong>Personality Development</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Pengembangan keterampilan interpersonal dan soft skills, seperti komunikasi, kerja sama tim, dan manajemen waktu yang penting bagi profesional di bidang sistem informasi.</td>
+                                    <td><span class="badge badge-warning" style="background: #FEF3C7; color: #B45309;">Pendukung IS2020 / IABEE</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>15</td>
+                                    <td><span class="badge badge-gray">BK15</span></td>
+                                    <td><strong>Business Process Management</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Fokus pada analisis, desain, implementasi, pemantauan, dan penyempurnaan proses bisnis untuk meningkatkan efisiensi dan efektivitas manajemen bisnis.</td>
+                                    <td><span class="badge badge-warning" style="background: #FEF3C7; color: #B45309;">Pendukung IS2020 / ASIIN</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>16</td>
+                                    <td><span class="badge badge-gray">BK16</span></td>
+                                    <td><strong>Enterprise Architecture</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Pembelajaran tentang bagaimana merancang dan mengelola arsitektur organisasi secara holistik untuk memastikan bahwa teknologi informasi sejalan dengan tujuan strategis bisnis.</td>
+                                    <td><span class="badge badge-warning" style="background: #FEF3C7; color: #B45309;">Pendukung CC2020</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>17</td>
+                                    <td><span class="badge badge-gray">BK17</span></td>
+                                    <td><strong>User Interface Design</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Prinsip dan praktik desain antarmuka pengguna yang efektif, termasuk pemahaman tentang pengalaman pengguna (UX), navigasi, dan desain interaksi yang intuitif dan mudah digunakan.</td>
+                                    <td><span class="badge badge-warning" style="background: #FEF3C7; color: #B45309;">Pendukung IS2020</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>18</td>
+                                    <td><span class="badge badge-gray">BK18</span></td>
+                                    <td><strong>Emerging Technologies</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Eksplorasi teknologi-teknologi baru dan inovatif seperti kecerdasan buatan, Internet of Things (IoT), blockchain, dan teknologi disruptif lainnya yang mengubah lanskap industri.</td>
+                                    <td><span class="badge badge-warning" style="background: #FEF3C7; color: #B45309;">Pendukung IS2020</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>19</td>
+                                    <td><span class="badge badge-gray">BK19</span></td>
+                                    <td><strong>Digital Innovation</strong></td>
+                                    <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">Pengembangan ide-ide inovatif dan penerapan solusi digital untuk menciptakan nilai baru bagi bisnis dan masyarakat, termasuk pemikiran desain, inovasi model bisnis, dan kewirausahaan digital.</td>
+                                    <td><span class="badge badge-warning" style="background: #FEF3C7; color: #B45309;">Pendukung IS2020</span></td>
+                                    <td>
+                                        <button class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                                        <button class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Modal Tambah BK -->
+    <div class="modal-backdrop" id="modalAddBK">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Tambah Bahan Kajian</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label class="form-label">Kode BK</label>
+                        <input type="text" class="form-control" id="inputAddKodeBK" placeholder="Contoh: BK20">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Bahan Kajian</label>
+                        <input type="text" class="form-control" id="inputAddNamaBK" placeholder="Masukkan nama bahan kajian...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Deskripsi Kompetensi</label>
+                        <textarea class="form-control" id="inputAddDescBK" placeholder="Jelaskan ruang lingkup dan deskripsi kompetensi bahan kajian ini..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Referensi</label>
+                        <input type="text" class="form-control" id="inputAddRefBK" placeholder="Contoh: Utama IS2020 / Pendukung">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                <button type="button" class="btn btn-primary" id="btnSaveAddBK"><i data-lucide="save"></i> Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Edit BK -->
+    <div class="modal-backdrop" id="modalEditBK">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Edit Bahan Kajian</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label class="form-label">Kode BK</label>
+                        <input type="text" class="form-control" id="inputEditKodeBK" readonly style="background: var(--bg-main)">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Bahan Kajian</label>
+                        <input type="text" class="form-control" id="inputEditNamaBK">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Deskripsi Kompetensi</label>
+                        <textarea class="form-control" id="inputEditDescBK" style="min-height: 120px;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Referensi</label>
+                        <input type="text" class="form-control" id="inputEditRefBK">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                <button type="button" class="btn btn-primary" id="btnSaveEditBK"><i data-lucide="save"></i> Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Hapus BK -->
+    <div class="modal-backdrop" id="modalDeleteBK">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Hapus Bahan Kajian</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Apakah Anda yakin ingin menghapus data <strong id="deleteTextBK"></strong>? Data yang dihapus tidak dapat dikembalikan dan dapat mempengaruhi kurikulum mata kuliah.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                <button type="button" class="btn btn-primary" id="btnConfirmDeleteBK" style="background: var(--danger); border-color: var(--danger);"><i data-lucide="trash-2"></i> Ya, Hapus Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Import BK -->
+    <div class="modal-backdrop" id="modalImportBK">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Import Bahan Kajian dari Excel</h3>
+                <button class="icon-btn" data-modal-close><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted" style="font-size: 13px; margin-bottom: 16px;">
+                    Upload file Excel (.xlsx, .csv) untuk menambahkan atau memperbarui data Bahan Kajian secara massal. Pastikan format file sesuai dengan template yang disediakan.
+                </p>
+                <div class="form-group">
+                    <label for="fileUpload" class="form-label">Pilih File Excel</label>
+                    <input type="file" class="form-control" id="fileUpload" accept=".xlsx, .csv">
+                </div>
+                <a href="#" class="btn-link" style="font-size: 13px; text-decoration: none;">Unduh Template Format Excel</a>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" data-modal-close>Batal</button>
+                <button type="button" class="btn btn-primary" id="btnConfirmImportBK"><i data-lucide="upload"></i> Import Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App JS -->
+    <script src="../js/components.js"></script>
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const fixIconColors = () => {
+                document.querySelectorAll('.text-danger svg, .text-danger i').forEach(el => {
+                    el.style.color = 'var(--danger)';
+                });
+            };
+            
+            setTimeout(fixIconColors, 50);
+
+            const tableBody = document.querySelector('.table tbody');
+            let currentRowToEdit = null;
+            let currentRowToDelete = null;
+
+            // 1. FUNGSI EKSPOR KE EXCEL (CSV)
+            const btnExport = document.getElementById('btnExportExcel');
+            if (btnExport) {
+                btnExport.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const table = document.querySelector('.table');
+                    if (!table) return;
+
+                    let csvContent = "data:text/csv;charset=utf-8,";
+                    const headerData = ["No", "Kode BK", "Bahan Kajian", "Deskripsi Kompetensi", "Referensi"];
+                    csvContent += headerData.join(",") + "\r\n";
+
+                    const bodyRows = table.querySelector('tbody').querySelectorAll('tr');
+                    bodyRows.forEach(row => {
+                        const cols = row.querySelectorAll('td');
+                        const rowData = [];
+                        // Kolom 0: No, Kolom 1: Kode BK, Kolom 2: Bahan Kajian, Kolom 3: Deskripsi, Kolom 4: Referensi
+                        rowData.push(`"${cols[0].innerText.trim()}"`);
+                        rowData.push(`"${cols[1].querySelector('.badge') ? cols[1].querySelector('.badge').innerText.trim() : cols[1].innerText.trim()}"`);
+                        rowData.push(`"${cols[2].innerText.trim()}"`);
+                        let desc = cols[3].innerText.replace(/(\r\n|\n|\r)/gm, " ").trim();
+                        desc = desc.replace(/"/g, '""'); // Escape double quotes
+                        rowData.push(`"${desc}"`);
+                        rowData.push(`"${cols[4].querySelector('.badge') ? cols[4].querySelector('.badge').innerText.trim() : cols[4].innerText.trim()}"`);
+                        
+                        csvContent += rowData.join(",") + "\r\n";
+                    });
+
+                    const encodedUri = encodeURI(csvContent);
+                    const link = document.createElement("a");
+                    link.setAttribute("href", encodedUri);
+                    link.setAttribute("download", "Data_Bahan_Kajian.csv");
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                });
+            }
+
+            // 2. FUNGSI IMPORT DARI EXCEL
+            document.getElementById('btnImportExcel').addEventListener('click', () => document.getElementById('modalImportBK').classList.add('show'));
+            document.getElementById('btnConfirmImportBK').addEventListener('click', () => alert('Fungsi import akan diimplementasikan. Untuk saat ini, file yang Anda pilih akan diproses di sisi server.'));
+
+            // Tampilkan Modal Tambah (Reset Form)
+            const btnOpenAdd = document.getElementById('btnOpenAddBK');
+            if (btnOpenAdd) {
+                btnOpenAdd.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.getElementById('inputAddKodeBK').value = '';
+                    document.getElementById('inputAddNamaBK').value = '';
+                    document.getElementById('inputAddDescBK').value = '';
+                    document.getElementById('inputAddRefBK').value = '';
+                    document.getElementById('modalAddBK').classList.add('show');
+                });
+            }
+
+            // Aksi Simpan (Tambah BK)
+            const btnSaveAdd = document.getElementById('btnSaveAddBK');
+            if (btnSaveAdd) {
+                btnSaveAdd.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const kode = document.getElementById('inputAddKodeBK').value.trim();
+                    const nama = document.getElementById('inputAddNamaBK').value.trim();
+                    const desc = document.getElementById('inputAddDescBK').value.trim();
+                    const ref = document.getElementById('inputAddRefBK').value.trim();
+
+                    if (!kode || !nama) {
+                        alert('Mohon isi Kode BK dan Nama Bahan Kajian!');
+                        return;
+                    }
+
+                    let refHtml = ref ? `<span class="badge badge-gray">${ref}</span>` : '-';
+
+                    // Buat baris baru
+                    const rowCount = tableBody.querySelectorAll('tr').length + 1;
+                    const newRow = document.createElement('tr');
+                    newRow.innerHTML = `
+                        <td>${rowCount}</td>
+                        <td><span class="badge badge-gray">${kode}</span></td>
+                        <td><strong>${nama}</strong></td>
+                        <td style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">${desc}</td>
+                        <td>${refHtml}</td>
+                        <td>
+                            <button type="button" class="icon-btn" data-modal-target="modalEditBK"><i data-lucide="edit"></i></button>
+                            <button type="button" class="icon-btn text-danger" data-modal-target="modalDeleteBK"><i data-lucide="trash-2"></i></button>
+                        </td>
+                    `;
+                    tableBody.appendChild(newRow);
+
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                    setTimeout(fixIconColors, 50);
+
+                    document.getElementById('modalAddBK').classList.remove('show');
+                    alert('Data Bahan Kajian berhasil ditambahkan!');
+                });
+            }
+
+            // Aksi Delegasi untuk Edit & Hapus (Menangkap klik di seluruh tabel)
+            tableBody.addEventListener('click', (e) => {
+                const btnEdit = e.target.closest('[data-modal-target="modalEditBK"]');
+                const btnDelete = e.target.closest('[data-modal-target="modalDeleteBK"]');
+
+                if (btnEdit) {
+                    e.preventDefault();
+                    currentRowToEdit = btnEdit.closest('tr');
+                    
+                    const kodeElem = currentRowToEdit.querySelector('td:nth-child(2)');
+                    const namaElem = currentRowToEdit.querySelector('td:nth-child(3)');
+                    const descElem = currentRowToEdit.querySelector('td:nth-child(4)');
+                    const refElem = currentRowToEdit.querySelector('td:nth-child(5)');
+
+                    document.getElementById('inputEditKodeBK').value = kodeElem ? kodeElem.innerText.trim() : '';
+                    document.getElementById('inputEditNamaBK').value = namaElem ? namaElem.innerText.trim() : '';
+                    document.getElementById('inputEditDescBK').value = descElem ? descElem.innerText.trim() : '';
+                    document.getElementById('inputEditRefBK').value = refElem && refElem.innerText !== '-' ? refElem.innerText.trim() : '';
+
+                    document.getElementById('modalEditBK').classList.add('show');
+                }
+
+                if (btnDelete) {
+                    e.preventDefault();
+                    currentRowToDelete = btnDelete.closest('tr');
+                    
+                    const kodeElem = currentRowToDelete.querySelector('td:nth-child(2)');
+                    const namaElem = currentRowToDelete.querySelector('td:nth-child(3)');
+                    
+                    const kode = kodeElem ? kodeElem.innerText.trim() : '';
+                    const nama = namaElem ? namaElem.innerText.trim() : '';
+
+                    document.getElementById('deleteTextBK').innerText = `${kode} - ${nama}`;
+                    document.getElementById('modalDeleteBK').classList.add('show');
+                }
+            });
+
+            // Aksi Simpan Perubahan (Edit BK)
+            const btnSaveEdit = document.getElementById('btnSaveEditBK');
+            if (btnSaveEdit) {
+                btnSaveEdit.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (currentRowToEdit) {
+                        const kode = document.getElementById('inputEditKodeBK').value.trim();
+                        const nama = document.getElementById('inputEditNamaBK').value.trim();
+                        const desc = document.getElementById('inputEditDescBK').value.trim();
+                        const ref = document.getElementById('inputEditRefBK').value.trim();
+
+                        if (!nama) {
+                            alert('Mohon isi Nama Bahan Kajian!');
+                            return;
+                        }
+
+                        let refHtml = ref ? `<span class="badge badge-gray">${ref}</span>` : '-';
+
+                        currentRowToEdit.querySelector('td:nth-child(2)').innerHTML = `<span class="badge badge-gray">${kode}</span>`;
+                        currentRowToEdit.querySelector('td:nth-child(3)').innerHTML = `<strong>${nama}</strong>`;
+                        currentRowToEdit.querySelector('td:nth-child(4)').innerText = desc;
+                        currentRowToEdit.querySelector('td:nth-child(5)').innerHTML = refHtml;
+
+                        document.getElementById('modalEditBK').classList.remove('show');
+                        currentRowToEdit = null;
+                        alert('Data Bahan Kajian berhasil diubah!');
+                    }
+                });
+            }
+
+            // Aksi Konfirmasi Hapus (Hapus BK)
+            const btnConfirmDelete = document.getElementById('btnConfirmDeleteBK');
+            if (btnConfirmDelete) {
+                btnConfirmDelete.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (currentRowToDelete) {
+                        currentRowToDelete.remove();
+
+                        // Update penomoran ulang
+                        const rows = tableBody.querySelectorAll('tr');
+                        rows.forEach((row, index) => {
+                            const firstTd = row.querySelector('td:nth-child(1)');
+                            if (firstTd) firstTd.innerText = index + 1;
+                        });
+
+                        document.getElementById('modalDeleteBK').classList.remove('show');
+                        currentRowToDelete = null;
+                        alert('Data Bahan Kajian berhasil dihapus!');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
